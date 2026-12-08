@@ -1,0 +1,50 @@
+name: GATK - DeepVariant kıyası
+# hat/ klasöründeki 6 adımı GitHub'ın Linux makinesinde iki senaryo için ayrı ayrı çalıştırır.
+# Sonuçlar sonuc/makale/ ve sonuc/guncel/ altına yazılır; Spyder'daki uygulama bunları okur.
+on:
+  workflow_dispatch:
+    inputs:
+      senaryo:
+        description: "Hangi senaryo"
+        type: choice
+        options: [ikisi, makale, guncel]
+        default: ikisi
+permissions:
+  contents: write
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: |
+          if [ "${{ inputs.senaryo }}" = "ikisi" ]; then echo 'liste=["makale","guncel"]' >> $GITHUB_OUTPUT
+          else echo 'liste=["${{ inputs.senaryo }}"]' >> $GITHUB_OUTPUT; fi
+  calistir:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        senaryo: ${{ fromJson(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Araçları kur ve disk aç
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          sudo apt-get -qq update && sudo apt-get -qq install -y bwa samtools bcftools tabix > /dev/null
+      - name: Altı adım (${{ matrix.senaryo }})
+        run: set -o pipefail; SENARYO=${{ matrix.senaryo }} bash hat/calistir.sh 2>&1 | tee calisma_log.txt
+      - name: Sonuçları depoya yaz
+        if: always()
+        run: |
+          S=sonuc/${{ matrix.senaryo }}; sudo chown -R "$(id -u)" sonuc 2>/dev/null || true
+          mkdir -p $S; mv calisma_log.txt $S/calisma_log.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in $S/*.tsv $S/*.txt $S/*.bed $S/*.log $S/*.csv $S/*.vcf $S/*.vcf.gz $S/*.tbi $S/resim/*; do
+            [ -f "$f" ] && [ "$(stat -c%s "$f")" -lt 40000000 ] && git add -f "$f"
+          done
+          git commit -qm "Sonuç: ${{ matrix.senaryo }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*5)); done

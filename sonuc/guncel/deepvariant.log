@@ -1,0 +1,415 @@
+Unable to find image 'google/deepvariant:1.9.0' locally
+1.9.0: Pulling from google/deepvariant
+076c984ce5ba: Pulling fs layer
+edb51312cfb0: Pulling fs layer
+e1a89dea01a6: Pulling fs layer
+974d593cce91: Pulling fs layer
+9eb208e9b6cf: Pulling fs layer
+a94cd10e04e8: Pulling fs layer
+b764271d9779: Pulling fs layer
+bd0299bb0bad: Pulling fs layer
+dae4e0667eda: Pulling fs layer
+cfc09e87d79e: Pulling fs layer
+24b7483ad67b: Pulling fs layer
+edb6b5e26e27: Pulling fs layer
+a5d6fee11a7d: Pulling fs layer
+9fbd09a79593: Pulling fs layer
+0abb562c7961: Pulling fs layer
+ca4f15d2856a: Pulling fs layer
+894fe1b82e34: Pulling fs layer
+89efb5bccb31: Pulling fs layer
+734000a444a2: Pulling fs layer
+1acc68ed932b: Pulling fs layer
+5b7f23aff44a: Pulling fs layer
+181fd398b7a1: Pulling fs layer
+67e860023083: Pulling fs layer
+b7df79534058: Pulling fs layer
+9e48dbb229ec: Pulling fs layer
+2b9cae736d63: Pulling fs layer
+9c373ffa1278: Pulling fs layer
+ddceec7cf583: Pulling fs layer
+86964270a058: Pulling fs layer
+361e03f6976b: Pulling fs layer
+556e86dd8979: Pulling fs layer
+4b33c6c53161: Pulling fs layer
+ee077165c255: Pulling fs layer
+a34bd2b4a324: Pulling fs layer
+a1e957da743d: Pulling fs layer
+3f04b4722061: Pulling fs layer
+7b11be13b923: Pulling fs layer
+fea55b5eabfd: Pulling fs layer
+87f63626852a: Pulling fs layer
+27befc54af83: Pulling fs layer
+86683a713807: Pulling fs layer
+9dd52bd57e94: Pulling fs layer
+2a7901b6132e: Pulling fs layer
+37e18c581a4c: Pulling fs layer
+579d41d77783: Pulling fs layer
+21a877e6668f: Pulling fs layer
+2748abb854d3: Pulling fs layer
+512feb86b040: Pulling fs layer
+1f3a71dcd998: Pulling fs layer
+609be69e2f4a: Pulling fs layer
+162c841c8eed: Pulling fs layer
+892323bc4532: Pulling fs layer
+abcbce6cb592: Pulling fs layer
+95056be2107c: Pulling fs layer
+5085bd526c42: Pulling fs layer
+05414a0affd6: Pulling fs layer
+0251051d49b3: Pulling fs layer
+4f4f967cf267: Pulling fs layer
+1943f4c77131: Pulling fs layer
+bbf9ccc3e7f0: Pulling fs layer
+6aec3cfcc358: Pulling fs layer
+f674d860ad0b: Pulling fs layer
+eb2a32d61132: Pulling fs layer
+28500d0bd1bc: Pulling fs layer
+90a39e98e08d: Pulling fs layer
+c6e738aa4825: Pulling fs layer
+748b2f55e6b9: Pulling fs layer
+2d48844d3015: Pulling fs layer
+3be0292df8f5: Pulling fs layer
+b53c07c474d9: Pulling fs layer
+fd3491ecc123: Pulling fs layer
+cc7533ef0ec4: Pulling fs layer
+544f3cf3570f: Pulling fs layer
+8d8b949476ad: Pulling fs layer
+16739e5f987a: Pulling fs layer
+e2941ef26451: Pulling fs layer
+cbdaca01dd5d: Pulling fs layer
+d855fd1f1a0a: Pulling fs layer
+171a331234fe: Pulling fs layer
+c43fa2705972: Pulling fs layer
+69f70804209f: Pulling fs layer
+078409e18b1a: Pulling fs layer
+9272968e7f36: Pulling fs layer
+9ef3938b2ee6: Pulling fs layer
+e84b4fcfd2d8: Pulling fs layer
+bbc57301ca4e: Pulling fs layer
+a2a661f7fab8: Pulling fs layer
+f277d9370f0f: Pulling fs layer
+f5c86775022b: Pulling fs layer
+e0a77664e317: Pulling fs layer
+1afe106bc221: Pulling fs layer
+2ea2fa64d174: Pulling fs layer
+6eb3c54bfb39: Pulling fs layer
+265f0090a696: Pulling fs layer
+c733c945f9b6: Pulling fs layer
+1d459b18e140: Pulling fs layer
+0251051d49b3: Download complete
+a2a661f7fab8: Download complete
+86964270a058: Download complete
+2b9cae736d63: Download complete
+16739e5f987a: Download complete
+2a7901b6132e: Download complete
+dae4e0667eda: Download complete
+cc7533ef0ec4: Download complete
+9fbd09a79593: Download complete
+edb6b5e26e27: Download complete
+9e48dbb229ec: Download complete
+bbf9ccc3e7f0: Download complete
+3be0292df8f5: Download complete
+b764271d9779: Download complete
+67e860023083: Download complete
+95056be2107c: Download complete
+90a39e98e08d: Download complete
+a34bd2b4a324: Download complete
+28500d0bd1bc: Download complete
+f674d860ad0b: Download complete
+1f3a71dcd998: Download complete
+748b2f55e6b9: Download complete
+b7df79534058: Download complete
+556e86dd8979: Download complete
+9eb208e9b6cf: Download complete
+eb2a32d61132: Download complete
+361e03f6976b: Download complete
+86683a713807: Download complete
+512feb86b040: Download complete
+abcbce6cb592: Download complete
+27befc54af83: Download complete
+579d41d77783: Download complete
+bd0299bb0bad: Download complete
+9272968e7f36: Download complete
+fd3491ecc123: Download complete
+cbdaca01dd5d: Download complete
+265f0090a696: Download complete
+1d459b18e140: Download complete
+37e18c581a4c: Download complete
+b53c07c474d9: Download complete
+171a331234fe: Download complete
+9c373ffa1278: Download complete
+ee077165c255: Download complete
+e2941ef26451: Download complete
+544f3cf3570f: Download complete
+2748abb854d3: Download complete
+05414a0affd6: Download complete
+1943f4c77131: Download complete
+6eb3c54bfb39: Download complete
+5b7f23aff44a: Download complete
+7b11be13b923: Download complete
+fea55b5eabfd: Download complete
+c6e738aa4825: Download complete
+a94cd10e04e8: Download complete
+c733c945f9b6: Download complete
+69f70804209f: Download complete
+609be69e2f4a: Download complete
+d855fd1f1a0a: Download complete
+734000a444a2: Download complete
+3f04b4722061: Download complete
+892323bc4532: Download complete
+e0a77664e317: Download complete
+2ea2fa64d174: Download complete
+2d48844d3015: Download complete
+f277d9370f0f: Download complete
+076c984ce5ba: Download complete
+4f4f967cf267: Download complete
+c43fa2705972: Download complete
+9ef3938b2ee6: Download complete
+6aec3cfcc358: Download complete
+078409e18b1a: Download complete
+8d8b949476ad: Download complete
+89efb5bccb31: Download complete
+0abb562c7961: Download complete
+cfc09e87d79e: Download complete
+ca4f15d2856a: Download complete
+894fe1b82e34: Download complete
+e1a89dea01a6: Download complete
+1acc68ed932b: Download complete
+974d593cce91: Download complete
+a5d6fee11a7d: Download complete
+edb51312cfb0: Download complete
+bbc57301ca4e: Download complete
+f5c86775022b: Download complete
+e1a89dea01a6: Pull complete
+a1e957da743d: Download complete
+162c841c8eed: Download complete
+5085bd526c42: Download complete
+4b33c6c53161: Download complete
+ddceec7cf583: Download complete
+87f63626852a: Download complete
+24b7483ad67b: Download complete
+9dd52bd57e94: Download complete
+e84b4fcfd2d8: Download complete
+1afe106bc221: Download complete
+21a877e6668f: Download complete
+dae4e0667eda: Pull complete
+b764271d9779: Pull complete
+9eb208e9b6cf: Pull complete
+24b7483ad67b: Pull complete
+181fd398b7a1: Download complete
+9fbd09a79593: Pull complete
+edb6b5e26e27: Pull complete
+ca4f15d2856a: Pull complete
+89efb5bccb31: Pull complete
+1acc68ed932b: Pull complete
+076c984ce5ba: Pull complete
+974d593cce91: Pull complete
+a94cd10e04e8: Pull complete
+bd0299bb0bad: Pull complete
+cfc09e87d79e: Pull complete
+0abb562c7961: Pull complete
+a5d6fee11a7d: Pull complete
+734000a444a2: Pull complete
+894fe1b82e34: Pull complete
+5b7f23aff44a: Pull complete
+181fd398b7a1: Pull complete
+2b9cae736d63: Pull complete
+67e860023083: Pull complete
+556e86dd8979: Pull complete
+9272968e7f36: Pull complete
+9c373ffa1278: Pull complete
+86964270a058: Pull complete
+a34bd2b4a324: Pull complete
+7b11be13b923: Pull complete
+a1e957da743d: Pull complete
+86683a713807: Pull complete
+87f63626852a: Pull complete
+2a7901b6132e: Pull complete
+1f3a71dcd998: Pull complete
+579d41d77783: Pull complete
+2748abb854d3: Pull complete
+abcbce6cb592: Pull complete
+162c841c8eed: Pull complete
+9ef3938b2ee6: Pull complete
+5085bd526c42: Pull complete
+0251051d49b3: Pull complete
+bbf9ccc3e7f0: Pull complete
+28500d0bd1bc: Pull complete
+f674d860ad0b: Pull complete
+c6e738aa4825: Pull complete
+e84b4fcfd2d8: Pull complete
+2d48844d3015: Pull complete
+bbc57301ca4e: Pull complete
+3be0292df8f5: Pull complete
+fd3491ecc123: Pull complete
+1d459b18e140: Pull complete
+f277d9370f0f: Pull complete
+f5c86775022b: Pull complete
+e0a77664e317: Pull complete
+1afe106bc221: Pull complete
+a2a661f7fab8: Pull complete
+6eb3c54bfb39: Pull complete
+9e48dbb229ec: Pull complete
+b7df79534058: Pull complete
+265f0090a696: Pull complete
+ddceec7cf583: Pull complete
+361e03f6976b: Pull complete
+4b33c6c53161: Pull complete
+ee077165c255: Pull complete
+fea55b5eabfd: Pull complete
+3f04b4722061: Pull complete
+2ea2fa64d174: Pull complete
+27befc54af83: Pull complete
+9dd52bd57e94: Pull complete
+37e18c581a4c: Pull complete
+512feb86b040: Pull complete
+609be69e2f4a: Pull complete
+892323bc4532: Pull complete
+21a877e6668f: Pull complete
+95056be2107c: Pull complete
+05414a0affd6: Pull complete
+1943f4c77131: Pull complete
+4f4f967cf267: Pull complete
+90a39e98e08d: Pull complete
+748b2f55e6b9: Pull complete
+eb2a32d61132: Pull complete
+b53c07c474d9: Pull complete
+c733c945f9b6: Pull complete
+6aec3cfcc358: Pull complete
+cc7533ef0ec4: Pull complete
+e2941ef26451: Pull complete
+544f3cf3570f: Pull complete
+8d8b949476ad: Pull complete
+16739e5f987a: Pull complete
+cbdaca01dd5d: Pull complete
+171a331234fe: Pull complete
+69f70804209f: Pull complete
+d855fd1f1a0a: Pull complete
+c43fa2705972: Pull complete
+078409e18b1a: Pull complete
+edb51312cfb0: Pull complete
+Digest: sha256:07e95b34e40cc50074d23273d479934a27e80919ac75bd97bf39a731e3c2d6ad
+Status: Downloaded newer image for google/deepvariant:1.9.0
+2026-12-07 14:32:12.995368: I tensorflow/core/util/port.cc:110] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-07 14:32:12.997687: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-07 14:32:13.036861: I tensorflow/tsl/cuda/cudart_stub.cc:28] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-07 14:32:13.037488: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-07 14:32:13.904828: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+I1207 14:32:15.479494 127872691720192 run_deepvariant.py:635] Creating a directory for intermediate results in veri/guncel/dv_ara
+
+***** Intermediate results will be written to veri/guncel/dv_ara in docker. ****
+
+
+***** Running the command:*****
+time seq 0 1 | parallel -q --halt 2 --line-buffer /opt/deepvariant/bin/make_examples --mode calling --ref "veri/guncel/referans.fa" --reads "veri/guncel/hizali.bam" --examples "veri/guncel/dv_ara/make_examples.tfrecord@2.gz" --checkpoint "/opt/models/wgs" --regions "chr20:10393435-14695188" --task {}
+
+I1207 14:32:15.480169 127872691720192 run_deepvariant.py:838] env = {'HOSTNAME': 'ea8ead651b90', 'PYTHON_VERSION': '3.10', 'DV_GPU_BUILD': '0', 'PWD': '/w', 'TF_ENABLE_ONEDNN_OPTS': '1', 'HOME': '/root', 'SHLVL': '1', 'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/conda/bin:/opt/conda/envs/bio/bin:/opt/deepvariant/bin', 'VERSION': '1.9.0', '_': '/usr/bin/python3', 'LC_CTYPE': 'C.UTF-8', 'TPU_ML_PLATFORM': 'Tensorflow', 'TF2_BEHAVIOR': '1', 'TF_CPP_MIN_LOG_LEVEL': '1'}
+2026-12-07 14:32:18.075279: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+2026-12-07 14:32:18.029192: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+/tmp/Bazel.runfiles_82b25e9h/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I1207 14:32:20.702130 124923259850752 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+I1207 14:32:20.704219 124923259850752 dv_utils.py:332] From /opt/models/wgs/example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1207 14:32:20.704492 124923259850752 make_examples_options.py:1145] Parsing AUX Fields: []
+W1207 14:32:20.704785 124923259850752 make_examples_options.py:1192] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I1207 14:32:20.705988 124923259850752 make_examples_core.py:348] Task 0/2: Preparing inputs
+I1207 14:32:20.706665 124923259850752 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+I1207 14:32:20.707453 124923259850752 make_examples_core.py:348] Task 0/2: Common contigs are ['chr20']
+I1207 14:32:20.723654 124923259850752 make_examples_core.py:348] Task 0/2: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796653940.723908      81 sam_reader.cc:1001] Setting HTS_OPT_BLOCK_SIZE to 134217728
+I1207 14:32:20.825687 124923259850752 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+/tmp/Bazel.runfiles_6_6w06x2/runfiles/absl_py/absl/flags/_validators.py:233: UserWarning: Flag --mode has a non-None default value; therefore, mark_flag_as_required will pass even if flag is not specified in the command line!
+  mark_flag_as_required(flag_name, flag_values)
+I1207 14:32:20.702597 124748556685312 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+I1207 14:32:20.704243 124748556685312 dv_utils.py:332] From /opt/models/wgs/example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1207 14:32:20.704496 124748556685312 make_examples_options.py:1145] Parsing AUX Fields: []
+W1207 14:32:20.704786 124748556685312 make_examples_options.py:1192] Automatically setting --trim_reads_for_pileup to True because --alt_aligned_pileup is set.
+I1207 14:32:20.705988 124748556685312 make_examples_core.py:348] Task 1/2: Preparing inputs
+I1207 14:32:20.706665 124748556685312 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+I1207 14:32:20.707453 124748556685312 make_examples_core.py:348] Task 1/2: Common contigs are ['chr20']
+I1207 14:32:20.723654 124748556685312 make_examples_core.py:348] Task 1/2: Starting from v0.9.0, --use_ref_for_cram is default to true. If you are using CRAM input, note that we will decode CRAM using the reference you passed in with --ref
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796653940.723908      82 sam_reader.cc:1001] Setting HTS_OPT_BLOCK_SIZE to 134217728
+I1207 14:32:20.857621 124748556685312 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+I1207 14:32:21.171127 124923259850752 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+I1207 14:32:21.174176 124923259850752 make_examples_core.py:348] Task 0/2: Writing examples to veri/guncel/dv_ara/make_examples.tfrecord-00000-of-00002.gz
+I1207 14:32:21.174336 124923259850752 make_examples_core.py:348] Task 0/2: Overhead for preparing inputs: 0 seconds
+I1207 14:32:21.244355 124923259850752 make_examples_core.py:348] Task 0/2: 1 candidates (1 examples) [0.07s elapsed]
+I1207 14:32:21.195207 124748556685312 genomics_reader.py:223] Reading veri/guncel/hizali.bam with NativeSamReader
+I1207 14:32:21.197389 124748556685312 make_examples_core.py:348] Task 1/2: Writing examples to veri/guncel/dv_ara/make_examples.tfrecord-00001-of-00002.gz
+I1207 14:32:21.197499 124748556685312 make_examples_core.py:348] Task 1/2: Overhead for preparing inputs: 0 seconds
+I1207 14:32:21.216351 124748556685312 make_examples_core.py:348] Task 1/2: 0 candidates (0 examples) [0.02s elapsed]
+I1207 14:33:02.822176 124923259850752 make_examples_core.py:348] Task 0/2: 2000 candidates (2102 examples) [41.58s elapsed]
+I1207 14:33:03.424993 124748556685312 make_examples_core.py:348] Task 1/2: 2000 candidates (2132 examples) [42.21s elapsed]
+I1207 14:33:45.802734 124748556685312 make_examples_core.py:348] Task 1/2: 4000 candidates (4264 examples) [42.38s elapsed]
+I1207 14:33:46.863331 124923259850752 make_examples_core.py:348] Task 0/2: 4000 candidates (4248 examples) [44.04s elapsed]
+I1207 14:33:50.535294 124748556685312 make_examples_core.py:348] Task 1/2: Writing example info to veri/guncel/dv_ara/make_examples.tfrecord-00001-of-00002.gz.example_info.json
+I1207 14:33:50.535437 124748556685312 make_examples_core.py:3474] example_shape = [100, 221, 7]
+I1207 14:33:50.535663 124748556685312 make_examples_core.py:3475] example_channels = [1, 2, 3, 4, 5, 6, 19]
+I1207 14:33:50.536118 124748556685312 make_examples_core.py:348] Task 1/2: Summary stats:
+	4251 candidate variants found
+	4545 examples written
+I1207 14:33:52.201641 124923259850752 make_examples_core.py:348] Task 0/2: Writing example info to veri/guncel/dv_ara/make_examples.tfrecord-00000-of-00002.gz.example_info.json
+I1207 14:33:52.201761 124923259850752 make_examples_core.py:3474] example_shape = [100, 221, 7]
+I1207 14:33:52.201993 124923259850752 make_examples_core.py:3475] example_channels = [1, 2, 3, 4, 5, 6, 19]
+I1207 14:33:52.202399 124923259850752 make_examples_core.py:348] Task 0/2: Summary stats:
+	4298 candidate variants found
+	4556 examples written
+
+real	1m37.227s
+user	3m2.154s
+sys	0m2.019s
+
+***** Running the command:*****
+time /opt/deepvariant/bin/call_variants --outfile "veri/guncel/dv_ara/call_variants_output.tfrecord.gz" --examples "veri/guncel/dv_ara/make_examples.tfrecord@2.gz" --checkpoint "/opt/models/wgs"
+
+2026-12-07 14:33:54.231618: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+I1207 14:33:56.204520 123837950779392 call_variants.py:965] call_variants: env = {'HOSTNAME': 'ea8ead651b90', 'PYTHON_VERSION': '3.10', 'TF_CPP_MIN_LOG_LEVEL': '1', 'DV_GPU_BUILD': '0', 'PWD': '/w', 'TF_ENABLE_ONEDNN_OPTS': '1', '_': '/usr/bin/python3', 'HOME': '/root', 'TPU_ML_PLATFORM': 'Tensorflow', 'SHLVL': '3', 'LC_CTYPE': 'C.UTF-8', 'PATH': '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/conda/bin:/opt/conda/envs/bio/bin:/opt/deepvariant/bin', 'TF2_BEHAVIOR': '1', 'VERSION': '1.9.0', 'PYTHONPATH': '/tmp/Bazel.runfiles_vm1712l3/runfiles:/tmp/Bazel.runfiles_vm1712l3/runfiles/com_google_protobuf/python:/tmp/Bazel.runfiles_vm1712l3/runfiles/absl_py:/tmp/Bazel.runfiles_vm1712l3/runfiles/bazel_tools:/tmp/Bazel.runfiles_vm1712l3/runfiles/com_google_deepvariant:/tmp/Bazel.runfiles_vm1712l3/runfiles/com_google_protobuf:/tmp/Bazel.runfiles_vm1712l3/runfiles/six_archive', 'RUNFILES_DIR': '/tmp/Bazel.runfiles_vm1712l3/runfiles'}
+I1207 14:33:56.267224 123837950779392 call_variants.py:813] Total 1 writing processes started.
+I1207 14:33:56.269069 123837950779392 call_variants.py:824] Use saved model: True
+I1207 14:33:56.269918 123837950779392 dv_utils.py:332] From veri/guncel/dv_ara/make_examples.tfrecord-00000-of-00002.gz.example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1207 14:34:02.189524 123837950779392 dv_utils.py:332] From /opt/models/wgs/example_info.json: Shape of input examples: [100, 221, 7], Channels of input examples: [1, 2, 3, 4, 5, 6, 19].
+I1207 14:34:02.189685 123837950779392 call_variants.py:858] example_shape: [100, 221, 7]
+I1207 14:34:35.136187 123837950779392 call_variants.py:936] Predicted 1024 examples in 1 batches [3.200 sec per 100].
+I1207 14:37:52.327132 123837950779392 call_variants.py:592] Wrote 9101 examples over 9 batches. Closing writer.
+I1207 14:37:54.414019 123837950779392 call_variants.py:1014] Complete: call_variants.
+
+real	4m13.490s
+user	6m35.525s
+sys	0m9.610s
+
+***** Running the command:*****
+time /opt/deepvariant/bin/postprocess_variants --ref "veri/guncel/referans.fa" --infile "veri/guncel/dv_ara/call_variants_output.tfrecord.gz" --outfile "sonuc/guncel/deepvariant.vcf.gz" --cpus "2" --regions "chr20:10393435-14695188"
+
+2026-12-07 14:38:08.620645: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+I1207 14:38:10.763130 126027442266112 postprocess_variants.py:1480] Using sample name from call_variants output. Sample name: HG002
+I1207 14:38:10.798317 126027442266112 postprocess_variants.py:1735] Running postprocess_variants with parallelism using 2 CPUs over 2 partitions.
+I1207 14:38:10.876769 126027442266112 postprocess_variants.py:1346] Processing region chr20:12544311-chr20:14695188
+I1207 14:38:10.877151 126027442266112 postprocess_variants.py:1353] CVO sorting took 0.0008561491966247558 minutes
+I1207 14:38:10.879122 126027442266112 postprocess_variants.py:1357] Transforming call_variants_output to variants.
+I1207 14:38:10.879439 126027442266112 postprocess_variants.py:1365] Processed 4287 variants.
+I1207 14:38:10.879794 126027442266112 postprocess_variants.py:1568] Processing variants (and writing to temporary files) took 0.0009000976880391439 minutes
+I1207 14:38:10.880081 126027442266112 postprocess_variants.py:1578] Writing variants to VCF.
+I1207 14:38:10.880360 126027442266112 postprocess_variants.py:1182] Writing output to VCF file: /tmp/tmpwpce4nin.gz
+I1207 14:38:10.879764 126027442266112 postprocess_variants.py:1346] Processing region chr20:10393434-chr20:12544311
+I1207 14:38:10.882067 126027442266112 genomics_writer.py:184] Writing /tmp/tmpwpce4nin.gz with NativeVcfWriter
+I1207 14:38:10.880494 126027442266112 postprocess_variants.py:1353] CVO sorting took 0.0009106715520222981 minutes
+I1207 14:38:10.882715 126027442266112 postprocess_variants.py:1357] Transforming call_variants_output to variants.
+I1207 14:38:10.882874 126027442266112 postprocess_variants.py:1365] Processed 4814 variants.
+I1207 14:38:10.883268 126027442266112 postprocess_variants.py:1568] Processing variants (and writing to temporary files) took 0.0009565989176432292 minutes
+I1207 14:38:10.883361 126027442266112 postprocess_variants.py:1578] Writing variants to VCF.
+I1207 14:38:10.883436 126027442266112 postprocess_variants.py:1182] Writing output to VCF file: /tmp/tmp8hx8mztl.gz
+I1207 14:38:10.884688 126027442266112 genomics_writer.py:184] Writing /tmp/tmp8hx8mztl.gz with NativeVcfWriter
+I1207 14:38:10.885958 126027442266112 postprocess_variants.py:1196] 1 variants written.
+I1207 14:38:10.887880 126027442266112 postprocess_variants.py:1196] 1 variants written.
+I1207 14:38:11.855951 126027442266112 postprocess_variants.py:1584] VCF creation took 0.016265225410461426 minutes
+I1207 14:38:11.924987 126027442266112 postprocess_variants.py:1584] VCF creation took 0.01736044486363729 minutes
+Checking the headers of 2 files.
+Done, the headers are compatible.
+I1207 14:38:11.951662 126027442266112 postprocess_variants.py:1794] Indexing VCF and gVCF took 7.633765538533529e-05 minutes.
+
+real	0m6.194s
+user	0m5.163s
+sys	0m1.034s

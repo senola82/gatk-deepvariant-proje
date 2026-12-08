@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>GATK ↔ DeepVariant · simülasyon</title>
+<style>
+:root{--bg:#07101d;--pan:#0f1b31;--cizgi:#22365a;--yazi:#e9eef8;--sol:#8d9cbb;--g:#ffb547;--d:#4fd1ff;--yes:#3ddc97;--kir:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 600px at 50% -10%,#14284d,var(--bg) 60%);color:var(--yazi);font:15px/1.5 -apple-system,Segoe UI,Inter,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:12px 22px;border-bottom:1px solid var(--cizgi)}
+h1{font-size:19px;margin:0}h1 .g{color:var(--g)}h1 .d{color:var(--d)}
+h3{margin:12px 0 6px;font-size:15px}
+.sekmeler{display:flex;gap:6px;margin-left:auto}
+button{background:#15233f;color:var(--yazi);border:1px solid var(--cizgi);border-radius:9px;padding:7px 12px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--d)}button.akt{background:var(--d);color:#04121f;border-color:var(--d);font-weight:650}
+button:disabled{opacity:.35;cursor:default}
+#adimlar{display:flex;gap:6px;padding:12px 22px}
+#adimlar div{flex:1;padding:7px 9px;border-radius:10px;background:#0c1730;border:1px solid var(--cizgi);color:var(--sol);font-size:12px;cursor:pointer;transition:.3s}
+#adimlar div b{display:block;color:var(--yazi);font-size:13.5px}
+#adimlar div.akt{border-color:var(--d);box-shadow:0 0 0 1px var(--d) inset;background:#10264a}
+#adimlar div.bitti{border-color:#2b5a4a}
+main{padding:0 22px 22px;display:grid;grid-template-columns:350px 1fr;gap:16px}
+.pan{background:rgba(15,27,49,.88);border:1px solid var(--cizgi);border-radius:14px;padding:16px}
+.anlat h2{margin:0 0 6px;font-size:20px}.anlat p{color:#c9d3e6;margin:8px 0}
+.ipucu{background:#0b1630;border-left:3px solid var(--d);padding:8px 10px;border-radius:6px;font-size:13.5px;color:#b9c6de;margin:8px 0}
+.gco{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px;margin:10px 0;background:#0b1630;border-radius:10px;padding:10px}
+.gco b{color:var(--sol);font-weight:600}
+.kim{display:inline-block;font-size:12px;color:#04121f;background:#9fb4d8;border-radius:6px;padding:2px 8px;margin-top:4px}
+.sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.sayi{background:#0b1630;border:1px solid var(--cizgi);border-radius:12px;padding:10px 12px}
+.sayi b{display:block;font-size:25px;font-variant-numeric:tabular-nums}.sayi span{color:var(--sol);font-size:12px}
+canvas{width:100%;display:block;border-radius:10px;background:#081225}
+.log{font:12px/1.5 Consolas,Menlo,monospace;background:#050b17;border:1px solid var(--cizgi);border-radius:10px;padding:10px;height:170px;overflow:hidden;color:#9fe3b9;white-space:pre}
+.vcf{font:12.5px/1.6 Consolas,Menlo,monospace;background:#050b17;border:1px solid var(--cizgi);border-radius:10px;padding:10px;overflow-x:auto;white-space:pre;color:#cfe1ff}
+.akis{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.kutu{padding:8px 12px;border-radius:9px;border:1px solid var(--cizgi);background:#0b1630;font-size:13px;opacity:.35;transition:.4s}
+.kutu.yan{opacity:1;border-color:currentColor;box-shadow:0 0 14px -4px currentColor}
+.kutu small{display:block;color:var(--sol);font-size:11.5px}
+.ok{color:var(--sol)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 8px;border-bottom:1px solid var(--cizgi);text-align:center}th{color:var(--sol);font-weight:600;font-size:13px}td:first-child,th:first-child{text-align:left}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.liste{max-height:470px;overflow:auto}.liste tr{cursor:pointer}.liste tr:hover{background:#13254a}.liste tr.sec{background:#173061}
+.etk{padding:2px 7px;border-radius:5px;font-size:12px;font-weight:650}
+.TP{background:#163f31;color:var(--yes)}.FN{background:#45202a;color:var(--kir)}.FP{background:#4a2a12;color:var(--g)}.GT{background:#3c2a4a;color:#d7a6ff}.yok{color:var(--sol)}
+.gizli{display:none}
+#alt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;align-items:center}
+#altadim{margin-right:auto;display:flex;gap:6px}
+#altadim span{font-size:12px;padding:4px 9px;border-radius:7px;border:1px solid var(--cizgi);color:var(--sol);cursor:pointer}
+#altadim span.akt{border-color:var(--d);color:var(--yazi);background:#10264a}
+.olas{display:flex;flex-direction:column;gap:8px}
+.olas div{display:grid;grid-template-columns:60px 1fr 70px;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.olas i{display:block;height:20px;border-radius:5px;background:var(--d);width:0;transition:width .9s}
+.cnn{display:flex;align-items:center;gap:6px;margin:10px 0}
+.katman{border:1px solid var(--d);border-radius:6px;background:#0b2440;transition:.35s;opacity:.3}
+.katman.yan{opacity:1;box-shadow:0 0 14px -3px var(--d)}
+.grafik{display:flex;gap:18px;align-items:flex-end;height:190px;padding:6px 4px 0;border-bottom:1px solid var(--cizgi)}
+.grup{flex:1;display:flex;gap:4px;align-items:flex-end;height:100%;position:relative}
+.cub{flex:1;border-radius:4px 4px 0 0;position:relative;height:0;transition:height 1s}
+.cub em{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-style:normal;color:#c9d3e6}
+.grafikalt{display:flex;gap:18px;font-size:12px;color:var(--sol)}.grafikalt div{flex:1;text-align:center}
+.lejant{display:flex;gap:14px;font-size:12px;color:var(--sol);margin:6px 0}.lejant i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style></head><body>
+<header><h1><span class="g">GATK</span> ↔ <span class="d">DeepVariant</span> · HG002 genomu</h1>
+<div class="sekmeler" id="sekmeler"></div></header>
+<div id="adimlar"></div>
+<main>
+ <section class="pan anlat" id="anlat"></section>
+ <section class="pan"><div id="icerik"></div>
+  <div id="alt"><div id="altadim"></div><button id="geri">◀ Geri</button><button id="oynat">▶ Baştan oynat</button><button id="ileri" class="akt">İleri ▶</button></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let V=null, S=null, adim=0, alt=0, oynuyor=false, zamanlayici=[], oynatId=null;
+const ADIM=[
+ {ad:"Veri",kisa:"referans, okumalar, doğru cevap"},
+ {ad:"GitHub'da çalışma",kisa:"6 betik, Linux makine"},
+ {ad:"Hizalama",kisa:"okumalar genoma yerleşir"},
+ {ad:"GATK",kisa:"istatistikle varyant"},
+ {ad:"DeepVariant",kisa:"4 alt adım: resim + sinir ağı",alt:["a) Aday bulma","b) Resim yapma","c) Sinir ağı","d) VCF yazma"]},
+ {ad:"Karşılaştırma",kisa:"hap.py ile puanlama"},
+ {ad:"Ayrışan konumlar",kisa:"biri bildi, öbürü bilemedi"},
+ {ad:"Sonuç",kisa:"makale iddiası tuttu mu?"}];
+const yuzde=x=>x==null?'—':(100*x).toFixed(2).replace('.',',');
+const say=x=>x==null?'—':Number(x).toLocaleString('tr-TR');
+const sn=x=>x==null?'—':(x>=60?Math.floor(x/60)+' dk '+Math.round(x%60)+' sn':Math.round(x)+' sn');
+const RENK={gatk_ham:'#b48a3c',gatk_filtreli:'#ffb547',deepvariant:'#4fd1ff'};
+const FILTRE={QD2:'QD < 2: varyant kalitesi okuma derinliğine göre düşük',QUAL30:'QUAL < 30: çağrı kalitesi düşük',SOR3:'SOR > 3: destekleyen okumalar tek iplik yönünde yığılmış',
+ FS60:'FS > 60: iplik yönü yanlılığı (Fisher testi)',FS200:'FS > 200: iplik yönü yanlılığı (INDEL)',MQ40:'MQ < 40: okumaların hizalama kalitesi düşük',
+ 'MQRankSum-12.5':'MQRankSum < −12,5: varyantlı okumaların hizalama kalitesi daha düşük','ReadPosRankSum-8':'ReadPosRankSum < −8: varyant hep okuma uçlarında','ReadPosRankSum-20':'ReadPosRankSum < −20: varyant hep okuma uçlarında (INDEL)'};
+function filtreAcikla(f){return (f||'').split(';').filter(x=>x&&x!=='PASS'&&x!=='.').map(x=>FILTRE[x]||x).join(' · ');}
+function temizle(){zamanlayici.forEach(clearTimeout);zamanlayici.forEach(clearInterval);zamanlayici=[];}
+function sonra(ms,f){zamanlayici.push(setTimeout(f,ms));}
+function sayac(el,hedef,ms=1200){if(!el||hedef==null)return;const t0=performance.now();const f=now=>{const t=Math.min(1,(now-t0)/ms);el.textContent=say(Math.round(hedef*(1-Math.pow(1-t,3))));if(t<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+function logAkit(el,satirlar,ms){el.textContent='';let i=0;const id=setInterval(()=>{if(i>=satirlar.length){clearInterval(id);return;}el.textContent+=satirlar[i++]+'\n';const s=el.textContent.split('\n');if(s.length>11)el.textContent=s.slice(-11).join('\n');},ms);zamanlayici.push(id);}
+function kutular(ids,ms){ids.forEach((id,i)=>sonra(i*ms,()=>{const e=$('#'+id);if(e)e.classList.add('yan');}));}
+function gco(g,c,o,kim){return `<div class="gco"><b>Girdi</b><span>${g}</span><b>İşlem</b><span>${c}</span><b>Çıktı</b><span>${o}</span></div>${kim?`<span class="kim">${kim}</span>`:''}`;}
+// DeepVariant resmi: 7 katman yan yana (her biri 221×100). Katmanları ızgaraya dizip renklendiriyoruz.
+const KANAL=['okunan baz (A/C/G/T)','baz kalitesi','hizalama kalitesi','iplik yönü (+/−)','okuma varyantı destekliyor mu','referanstan farklı mı','parça boyu'];
+function resimCiz(url,secili){
+ const im=new Image(); im.onload=()=>{
+  const cv=$('#rs'); if(!cv)return; const c=cv.getContext('2d'), kw=221, kh=100, ust=20, sut=4, P=6, olcek=1.45;
+  cv.width=Math.round(sut*(kw*olcek+P)); cv.height=Math.round(2*(kh*olcek+22+P));
+  const tmp=document.createElement('canvas'); tmp.width=im.width; tmp.height=im.height; const t=tmp.getContext('2d'); t.drawImage(im,0,0);
+  c.fillStyle='#050b17'; c.fillRect(0,0,cv.width,cv.height);
+  for(let k=0;k<7;k++){ const d=t.getImageData(k*kw,ust,kw,kh), p=d.data;
+   for(let i=0;i<p.length;i+=4){const v=p[i]/255; p[i]=Math.round(20+60*v+170*v*v); p[i+1]=Math.round(30+200*v); p[i+2]=Math.round(60+195*Math.sqrt(v)); }
+   const parca=document.createElement('canvas'); parca.width=kw; parca.height=kh; parca.getContext('2d').putImageData(d,0,0);
+   const ox=(k%sut)*(kw*olcek+P), oy=Math.floor(k/sut)*(kh*olcek+22+P);
+   c.globalAlpha=(secili==null||secili===k)?1:.25;
+   c.fillStyle=secili===k?'#4fd1ff':'#8d9cbb'; c.font=(secili===k?'bold ':'')+'13px sans-serif'; c.fillText((k+1)+'. '+KANAL[k],ox+2,oy+15);
+   c.imageSmoothingEnabled=false; c.drawImage(parca,ox,oy+20,kw*olcek,kh*olcek);
+   c.strokeStyle='rgba(255,181,71,.7)'; c.beginPath(); c.moveTo(ox+kw*olcek/2,oy+20); c.lineTo(ox+kw*olcek/2,oy+20+kh*olcek); c.stroke(); c.globalAlpha=1;}
+  const ox=3*(kw*olcek+P), oy=kh*olcek+22+P;
+  c.fillStyle='#e9eef8'; c.font='bold 14px sans-serif'; c.fillText('Sinir ağının gördüğü resim',ox+6,oy+30);
+  c.fillStyle='#8d9cbb'; c.font='12.5px sans-serif'; ['Her satır bir okuma.','Turuncu çizgi: aday konum.','7 katman birlikte (100×221×7)','sinir ağına girer.'].forEach((y,i)=>c.fillText(y,ox+6,oy+54+i*19));
+ }; im.src=url;
+}
+function ornekler(b){return b.ornek_dogru.concat(b.ayrisan.filter(x=>x.resim)).filter(x=>x.resim);}
+function konumYazi(x){return `<b>${x.kromozom}:${say(x.pozisyon)}</b> · ${x.ref.slice(0,8)}→${x.alt.slice(0,8)} (${x.tur}) · doğru genotip <b>${x.dogru_gt||'varyant yok'}</b>`;}
+function olasilikCiz(p,kutu){
+ const ad=['0/0  yok','0/1  tek kopya','1/1  iki kopya'];
+ kutu.innerHTML=p?ad.map((a,i)=>`<div><span>${a.split('  ')[0]}</span><i data-w="${100*p[i]}"></i><span>%${(100*p[i]).toFixed(1).replace('.',',')}</span></div>`).join('')+`<div style="grid-template-columns:1fr;color:var(--sol);font-size:12px">En yüksek olasılık genotip kararı olur: <b style="color:var(--yazi)">${ad[p.indexOf(Math.max(...p))]}</b></div>`:'<div style="grid-template-columns:1fr;color:var(--sol)">Bu konum için DeepVariant kaydı yok.</div>';
+ sonra(60,()=>kutu.querySelectorAll('i').forEach(i=>i.style.width=Math.max(1,+i.dataset.w)+'%'));
+}
+// ------------------------------------------------------------ çizim
+function ciz(){
+ temizle(); const b=V.senaryolar[S], A=ADIM[adim];
+ $('#adimlar').innerHTML=ADIM.map((a,i)=>`<div class="${i===adim?'akt':i<adim?'bitti':''}" onclick="git(${i})"><b>${i+1}. ${a.ad}</b>${a.kisa}</div>`).join('');
+ $('#altadim').innerHTML=A.alt?A.alt.map((x,i)=>`<span class="${i===alt?'akt':''}" onclick="alt=${i};ciz()">${x}</span>`).join(''):'';
+ $('#geri').disabled=adim===0&&alt===0; $('#ileri').disabled=adim===ADIM.length-1;
+ [veri,github,hizalama,gatk,deepvariant,karsilastirma,ayrisan,sonuc][adim](b);
+}
+function git(i){adim=i;alt=0;ciz();}
+function ileri(){const A=ADIM[adim];if(A.alt&&alt<A.alt.length-1){alt++;ciz();return true;}if(adim<ADIM.length-1){git(adim+1);return true;}return false;}
+function geri(){if(ADIM[adim].alt&&alt>0){alt--;ciz();return;}if(adim>0){adim--;alt=ADIM[adim].alt?ADIM[adim].alt.length-1:0;ciz();}}
+
+function veri(b){
+ $('#anlat').innerHTML=`<h2>1. Veri</h2><p><b>Referans genom:</b> insan genomunun "standart" dizisi. Herkesin DNA'sı bundan birkaç milyon noktada farklıdır; bu farklara <b>varyant</b> denir.</p>
+ <p><b>Okumalar:</b> sekanslama cihazının kişinin DNA'sından okuduğu 150 harflik kısa parçalar. Kişi <b>HG002</b>, gerçek bir insan (Illumina NovaSeq, ~35x).</p>
+ <p><b>Doğru cevap listesi (GIAB):</b> bu kişinin varyantlarının birçok teknolojiyle doğrulanmış listesi. Programları buna göre puanlıyoruz.</p>
+ <div class="ipucu">Seçili senaryo: <b>${b.ad}</b>. Bütün genom yerine kromozom 20'nin yaklaşık 4–5 milyon bazlık bölgesi çalışıldı.</div>`;
+ $('#icerik').innerHTML=`<div class="sayilar"><div class="sayi"><b id="s1">0</b><span>referans ${b.referans.kromozom} uzunluğu (baz)</span></div>
+ <div class="sayi"><b id="s2">0</b><span>okuma çifti (150 baz × 2)</span></div><div class="sayi"><b id="s3">0</b><span>bölgedeki doğru varyant (GIAB)</span></div>
+ <div class="sayi"><b style="font-size:16px">${b.bolge}</b><span>çalışılan bölge</span></div></div><canvas id="cv" height="260"></canvas>`;
+ sayac($('#s1'),b.referans.uzunluk); sayac($('#s2'),+b.okuma_cifti); sayac($('#s3'),b.dogru_sayisi);
+ okumaYagmuru(false);
+}
+function github(b){
+ const s=b.sureler, a=[
+  ['1_indir.sh','Referans, okumalar ve GIAB listesi indirilir','—'],
+  ['2_hizala.sh','BWA-MEM ile hizalama',s.hizalama],
+  ['3_gatk.sh','GATK HaplotypeCaller + sert filtre',(s.gatk_haplotypecaller||0)+(s.gatk_filtre||0)],
+  ['4_deepvariant.sh','DeepVariant (hazır WGS modeli)',s.deepvariant],
+  ['5_karsilastir.sh','hap.py ile doğru listeye göre puanlama','—'],
+  ['6_resimler.sh','Arayüz için DeepVariant resimleri','—']];
+ $('#anlat').innerHTML=`<h2>2. GitHub'da çalışma</h2><p>GATK ve DeepVariant Linux'ta Docker ile çalışır; Windows ve Mac'te kurmak zor. Bu yüzden ağır işi <b>GitHub Actions</b>'ın ücretsiz Linux makinesine yaptırdık.</p>
+ <p><b>hat/</b> klasöründeki 6 betik sırayla çalışır; sonuçlar depodaki <b>sonuc/</b> klasörüne yazılır. Bu arayüz ve kod/ klasöründeki kısa kodlar o sonuçları okur.</p>
+ <div class="ipucu"><b>Model eğitmedik.</b> DeepVariant'ın Google'ın hazır eğittiği WGS modelini çalıştırdık. Model eğitiminde kromozom 20 kullanılmadığı için chr20 model için yeni veridir.</div>
+ <span class="kim">Betikler ve iş akışı yapay zekâ desteğiyle hazırlandı</span>`;
+ $('#icerik').innerHTML=`<div class="akis" style="color:var(--d)">${a.map((x,i)=>`<div class="kutu" id="h${i}"><b>${x[0]}</b><small>${x[1]}</small><small>süre: ${x[2]==='—'?'—':sn(x[2])}</small></div>${i<5?'<span class="ok">→</span>':''}`).join('')}</div>
+ <h3>Kullanılan hazır programlar (Docker imajı)</h3><table><tr><th>Program</th><th>Sürüm</th><th>Ne için</th></tr>
+ <tr><td>BWA-MEM, samtools</td><td>Ubuntu paketi</td><td>hizalama</td></tr><tr><td style="color:var(--g)">GATK</td><td>4.6.2.0</td><td>klasik varyant çağırma</td></tr>
+ <tr><td style="color:var(--d)">DeepVariant</td><td>1.9.0 (hazır WGS modeli)</td><td>derin öğrenme ile varyant çağırma</td></tr><tr><td>hap.py</td><td>0.3.12</td><td>GIAB'a göre puanlama</td></tr></table>
+ <h3>Çalışma günlüğünden</h3><div class="log" id="log"></div>`;
+ kutular(a.map((x,i)=>'h'+i),600);
+ logAkit($('#log'),['Senaryo: '+S,'===== 1_indir','===== 2_hizala  ('+sn(s.hizalama)+')','===== 3_gatk  ('+sn((s.gatk_haplotypecaller||0)+(s.gatk_filtre||0))+')','===== 4_deepvariant  ('+sn(s.deepvariant)+')','===== 5_karsilastir','===== 6_resimler','Bitti. Sonuçlar sonuc/'+S+'/ klasörüne yazıldı.'],500);
+}
+function hizalama(b){
+ $('#anlat').innerHTML=`<h2>3. Hizalama</h2><p>Okumaların genomda <b>nereden geldiğini</b> bulmak gerekir. BWA-MEM her okumayı referansta en iyi eşleştiği yere yerleştirir.</p>
+ <p>Bir noktada üst üste binen okumaların çoğu referanstan farklı bir harf gösteriyorsa (turuncu), orada varyant olabilir.</p>
+ ${gco('okumalar (FASTQ) + referans','BWA-MEM hizalama, sıralama','hizali.bam','GitHub · BWA-MEM')}
+ <div class="ipucu">Aynı okumalar iki senaryoda iki farklı referansa ayrı ayrı hizalandı; fark yalnızca referanstan geliyor.</div>`;
+ $('#icerik').innerHTML=`<div class="sayilar"><div class="sayi"><b id="s1">0</b><span>hizalanan okuma (%)</span></div><div class="sayi"><b>${sn(b.sureler.hizalama)}</b><span>gerçek süre</span></div></div><canvas id="cv" height="300"></canvas>`;
+ const el=$('#s1'),h=parseFloat(b.hizalama_orani)||0,t0=performance.now();
+ const f=now=>{const t=Math.min(1,(now-t0)/2500);el.textContent=(h*t).toFixed(2).replace('.',',');if(t<1)requestAnimationFrame(f);};requestAnimationFrame(f);
+ okumaYagmuru(true);
+}
+function okumaYagmuru(hizala){
+ const cv=$('#cv'),c=cv.getContext('2d'),r=devicePixelRatio,W=cv.width=cv.clientWidth*r,H=cv.height*r;cv.height=H;
+ const ry=H-40*r, ok=[];for(let i=0;i<160;i++)ok.push({x:Math.random()*W,y:-Math.random()*H,h:ry-14*r-(i%9)*13*r,w:(40+Math.random()*30)*r,v:(1.5+Math.random()*2)*r,var:Math.random()<.15});
+ const id=setInterval(()=>{c.clearRect(0,0,W,H);c.fillStyle='#1d3b6e';c.fillRect(0,ry,W,10*r);
+  c.fillStyle='#8d9cbb';c.font=(12*r)+'px sans-serif';c.fillText('referans genom',8,H-10*r);
+  for(const o of ok){ if(hizala){o.y=Math.min(o.y+o.v*2,o.h);} else {o.y+=o.v; if(o.y>H)o.y=-20;}
+   c.fillStyle=o.var&&hizala&&o.y>=o.h?'#ffb547':'#4fd1ff';c.globalAlpha=.75;c.fillRect(o.x,o.y,o.w,6*r);c.globalAlpha=1;}
+ },30); zamanlayici.push(id);
+}
+function gatk(b){
+ $('#anlat').innerHTML=`<h2>4. GATK HaplotypeCaller</h2><p>Klasik, <b>istatistiğe dayalı</b> yöntem. Okumaların farklılaştığı "aktif bölgeleri" bulur, oradaki olası dizileri (haplotip) yeniden birleştirir.</p>
+ <p>Her okumanın her haplotipe uyma olasılığını hesaplar (PairHMM), sonra Bayes kuralıyla genotip kararı verir.</p>
+ <p>Ardından GATK'nın önerdiği <b>sert filtreler</b> uygulanır (QD, FS, SOR, MQ…). Eşikleri insanlar belirlemiştir; şüpheli çağrılar elenir.</p>
+ ${gco('hizali.bam + referans','HaplotypeCaller → sert filtre','gatk_ham.vcf, gatk_filtreli.vcf','GitHub · Docker: GATK 4.6.2.0')}`;
+ $('#icerik').innerHTML=`<div class="akis" style="color:var(--g)"><div class="kutu" id="k1">aktif bölge</div><span class="ok">→</span><div class="kutu" id="k2">haplotip birleştirme</div><span class="ok">→</span><div class="kutu" id="k3">PairHMM olasılıkları</div><span class="ok">→</span><div class="kutu" id="k4">Bayes genotip</div><span class="ok">→</span><div class="kutu" id="k5">sert filtre</div></div>
+ <div class="log" id="log"></div><div class="sayilar" style="margin-top:12px"><div class="sayi"><b id="s1">0</b><span>ham çağrı</span></div><div class="sayi"><b id="s2">0</b><span>filtreden geçen</span></div><div class="sayi"><b>${sn((b.sureler.gatk_haplotypecaller||0)+(b.sureler.gatk_filtre||0))}</b><span>gerçek süre</span></div></div>`;
+ kutular(['k1','k2','k3','k4','k5'],700); logAkit($('#log'),b.gatk_log.length?b.gatk_log:['(günlük yok)'],260);
+ sonra(1500,()=>sayac($('#s1'),b.cagri.gatk_ham)); sonra(3600,()=>sayac($('#s2'),b.cagri.gatk_filtreli));
+}
+// ------------------------------------------------------------ DeepVariant: 4 alt adım
+function dvAkis(aktif){
+ const k=[['make_examples','aday bul'],['make_examples','resim yap'],['call_variants','sinir ağı'],['postprocess','VCF yaz']];
+ return `<div class="akis" style="color:var(--d)">${k.map((x,i)=>`<div class="kutu ${i<=aktif?'yan':''}" style="${i===aktif?'':'box-shadow:none'}"><b>${String.fromCharCode(97+i)}) ${x[1]}</b><small>${x[0]}</small></div>${i<3?'<span class="ok">→</span>':''}`).join('')}</div>`;
+}
+function deepvariant(b){ [dvAday,dvResim,dvAg,dvVcf][alt](b, b.dv||{sureler:[]}); }
+function dvAday(b,d){
+ $('#anlat').innerHTML=`<h2>5a. Aday bulma</h2><p>DeepVariant önce genomu tarar ve okumaların referanstan farklı olduğu yerleri <b>aday varyant</b> olarak işaretler.</p>
+ <p>Burada karar verilmez; sadece "burada bir şey olabilir" denir. Aday sayısı gerçek varyant sayısından fazladır, çünkü sekanslama hataları da aday olur.</p>
+ ${gco('hizali.bam + referans','make_examples: okumaları tara, farklılık say','aday listesi','GitHub · Docker: DeepVariant 1.9.0')}
+ <div class="ipucu">Birden fazla alternatif harfi olan adaylar birden fazla örnek üretir; bu yüzden örnek sayısı aday sayısından biraz fazla.</div>`;
+ $('#icerik').innerHTML=dvAkis(0)+`<div class="sayilar"><div class="sayi"><b id="s1">0</b><span>aday konum</span></div><div class="sayi"><b id="s2">0</b><span>oluşan örnek (resim)</span></div><div class="sayi"><b id="s3">0</b><span>sonunda gerçek varyant (GIAB)</span></div><div class="sayi"><b>${sn(d.sureler[0])}</b><span>make_examples süresi</span></div></div><canvas id="cv" height="240"></canvas>`;
+ sayac($('#s1'),d.aday,2000); sonra(600,()=>sayac($('#s2'),d.ornek,2000)); sonra(1400,()=>sayac($('#s3'),b.dogru_sayisi,1500));
+ adayTarama();
+}
+function adayTarama(){
+ const cv=$('#cv'),c=cv.getContext('2d'),r=devicePixelRatio,W=cv.width=cv.clientWidth*r,H=cv.height*r;cv.height=H;
+ const N=90,aday=[];for(let i=0;i<N;i++)aday.push(Math.random()<.13?(Math.random()<.6?2:1):0); // 2: gerçek, 1: hata kaynaklı aday
+ let x=0;const id=setInterval(()=>{c.clearRect(0,0,W,H);const w=W/N;
+  for(let i=0;i<N;i++){for(let j=0;j<8;j++){c.fillStyle=(aday[i]&&j<(aday[i]===2?5:2)&&i<x)?'#ffb547':'#1d3b6e';c.fillRect(i*w+1,20*r+j*16*r,w-2,12*r);}
+   if(aday[i]&&i<x){c.fillStyle='#4fd1ff';c.beginPath();c.moveTo(i*w+w/2,H-34*r);c.lineTo(i*w+w/2-6*r,H-22*r);c.lineTo(i*w+w/2+6*r,H-22*r);c.fill();}}
+  c.fillStyle='rgba(79,209,255,.18)';c.fillRect(Math.min(x,N)*w-w,0,w*2,H);
+  c.fillStyle='#8d9cbb';c.font=(12*r)+'px sans-serif';c.fillText('okumalar (turuncu: referanstan farklı harf) · mavi ok: aday',8,H-6*r);
+  x+=1;if(x>N+15)x=0;},70);zamanlayici.push(id);
+}
+function dvResim(b,d){
+ $('#anlat').innerHTML=`<h2>5b. Resim yapma</h2><p>Her aday için çevresindeki okumalar <b>100 × 221 piksellik, 7 katmanlı</b> bir resme çevrilir. Her satır bir okuma, her sütun bir baz; ortadaki sütun aday konumdur.</p>
+ <p>Katmanlar sırayla vurgulanıyor. Hepsi birlikte sinir ağına girer.</p>
+ ${gco('aday listesi + okumalar','make_examples: her adayın çevresini resme çevir','örnek dosyaları (TFRecord)','GitHub · Docker: DeepVariant 1.9.0')}
+ <div class="ipucu" id="kanalYazi"></div>`;
+ const L=ornekler(b);
+ $('#icerik').innerHTML=dvAkis(1)+`<canvas id="rs"></canvas><div id="rsYazi" style="color:var(--sol);font-size:13px;margin-top:6px"></div>`;
+ if(!L.length){$('#rsYazi').textContent='Resim yok.';return;}
+ const x=L[0]; let k=0; $('#rsYazi').innerHTML=konumYazi(x)+' · bu çalıştırmada üretilen gerçek resim';
+ const ACIK=['Okunan harf: A, C, G, T farklı tonlarda.','Sekanslama cihazının o harfe güveni.','Okumanın genoma ne kadar emin yerleştiği.','Okuma DNA\'nın hangi ipliğinden geliyor.','Okuma aday varyantı taşıyor mu (parlak = evet).','Harf referanstan farklı mı.','Okuma çiftinin arasındaki mesafe.'];
+ const dön=()=>{resimCiz(`/resim/${S}/${x.resim}`,k);$('#kanalYazi').innerHTML=`<b>${k+1}. ${KANAL[k]}:</b> ${ACIK[k]}`;k=(k+1)%7;};
+ dön(); zamanlayici.push(setInterval(dön,1300));
+}
+function dvAg(b,d){
+ $('#anlat').innerHTML=`<h2>5c. Sinir ağı</h2><p>Resimler <b>evrişimli sinir ağına</b> verilir (makalede Inception v3 mimarisi). Ağ her resim için üç olasılık hesaplar: <b>0/0</b> (varyant yok), <b>0/1</b> (bir kopyada), <b>1/1</b> (iki kopyada).</p>
+ <p>Bu model Google tarafından GIAB örnekleriyle <b>önceden eğitildi</b>. Biz eğitmedik, sadece çalıştırdık.</p>
+ ${gco('100×221×7 resimler','call_variants: hazır modelle tahmin','her resim için 3 olasılık','GitHub · hazır WGS modeli')}
+ <div class="ipucu">Sağdaki olasılıklar, DeepVariant'ın VCF'e yazdığı PL değerlerinden hesaplandı (gerçek çıktı).</div>`;
+ const L=ornekler(b);
+ const kat=[[60,70,'giriş'],[34,60,''],[28,50,''],[22,42,''],[16,34,''],[12,26,''],[8,18,'']];
+ $('#icerik').innerHTML=dvAkis(2)+`<div class="izgara" style="grid-template-columns:1.1fr 1fr"><div>
+  <div class="cnn">${kat.map((k,i)=>`<div class="katman" id="c${i}" style="width:${k[0]}px;height:${k[1]*2}px"></div>`).join('<span class="ok">›</span>')}<span class="ok">›</span><div class="katman" id="c7" style="width:40px;height:60px;border-color:var(--yes)"></div></div>
+  <div style="font-size:12px;color:var(--sol)">resim → evrişim katmanları → 3 sınıf</div>
+  <canvas id="kucuk" height="120" style="margin-top:10px"></canvas>
+  <div class="sayilar" style="margin-top:12px"><div class="sayi"><b id="s1">0</b><span>tahmin edilen resim</span></div><div class="sayi"><b>${sn(d.sureler[1])}</b><span>call_variants süresi</span></div></div></div>
+  <div><h3 id="kyaz" style="font-size:13.5px;font-weight:500"></h3><div class="olas" id="olas"></div></div></div>`;
+ sayac($('#s1'),d.tahmin,3000);
+ let i=0;const tur=()=>{if(!L.length)return;const x=L[i++%L.length];
+  document.querySelectorAll('.katman').forEach(e=>e.classList.remove('yan'));
+  for(let j=0;j<8;j++)sonra(j*110,()=>$('#c'+j)&&$('#c'+j).classList.add('yan'));
+  $('#kyaz').innerHTML=konumYazi(x);
+  const im=new Image();im.onload=()=>{const cv=$('#kucuk');if(!cv)return;cv.width=221*3;cv.height=100;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;for(let k=0;k<3;k++)c.drawImage(im,[0,4,5][k]*221,20,221,100,k*221,0,221,100);};im.src=`/resim/${S}/${x.resim}`;
+  sonra(900,()=>olasilikCiz(x.dv_olasilik,$('#olas')));};
+ tur(); zamanlayici.push(setInterval(tur,3800));
+}
+function dvVcf(b,d){
+ $('#anlat').innerHTML=`<h2>5d. VCF yazma</h2><p>Olasılıklar <b>genotip kararına</b> çevrilir ve standart VCF dosyasına yazılır. Varyant olmadığına karar verilen adaylar <b>RefCall</b> olarak işaretlenir.</p>
+ <p><b>GT</b> genotip, <b>GQ</b> genotip kalitesi, <b>DP</b> okuma derinliği, <b>AD</b> referans/alternatif okuma sayısı, <b>VAF</b> varyant oranı, <b>PL</b> üç genotipin Phred puanı (küçük = olası).</p>
+ ${gco('3 olasılık','postprocess_variants','deepvariant.vcf.gz','GitHub · Docker: DeepVariant 1.9.0')}`;
+ const L=ornekler(b);
+ $('#icerik').innerHTML=dvAkis(3)+`<div class="sayilar"><div class="sayi"><b id="s1">0</b><span>işlenen kayıt</span></div><div class="sayi"><b id="s2">0</b><span>geçerli (PASS) varyant</span></div><div class="sayi"><b>${sn(d.sureler[2])}</b><span>postprocess süresi</span></div><div class="sayi"><b>${sn(b.sureler.deepvariant)}</b><span>DeepVariant toplam</span></div></div>
+ <h3>Gerçek VCF satırları</h3><div class="vcf" id="vcf"></div>`;
+ sayac($('#s1'),d.islenen); sonra(700,()=>sayac($('#s2'),b.cagri.deepvariant));
+ const st=L.filter(x=>x.dv_vcf).slice(0,40).map(x=>x.dv_vcf.split('\t'));
+ const bas='#CHROM  POS        REF  ALT  QUAL  FILTER   FORMAT                 HG002';
+ const yaz=r=>[r[0].padEnd(7),r[1].padEnd(10),r[3].slice(0,4).padEnd(4),r[4].slice(0,4).padEnd(4),r[5].padEnd(5),r[6].padEnd(8),r[8].padEnd(22),r[9]].join(' ');
+ let n=0;$('#vcf').textContent=bas;zamanlayici.push(setInterval(()=>{if(n>=st.length)return;const s=$('#vcf').textContent.split('\n');s.push(yaz(st[n++]));$('#vcf').textContent=[s[0]].concat(s.slice(1).slice(-10)).join('\n');},450));
+}
+// ------------------------------------------------------------ karşılaştırma
+function karsilastirma(b){
+ $('#anlat').innerHTML=`<h2>6. Karşılaştırma</h2><p>Üç çağrı kümesi <b>hap.py</b> ile GIAB doğru cevap listesine göre puanlandı.</p>
+ <p><b>TP:</b> doğru bulunan · <b>FN:</b> kaçırılan · <b>FP:</b> olmayan yerde "varyant var" demek.</p>
+ <p><b>Duyarlılık</b> = TP/(TP+FN) · <b>Kesinlik</b> = TP/(TP+FP) · <b>F1</b> ikisinin dengesi.</p>
+ <div class="ipucu">F1 değerleri %99 civarında birbirine çok yakın. Farkı en iyi <b>hata sayısı</b> (FN+FP) gösterir.</div>
+ ${gco('3 VCF + GIAB listesi','hap.py (vcfeval)','özet tablo, konum listesi','GitHub · hap.py 0.3.12')}`;
+ const A=V.araclar;
+ const tablo=tur=>`<h3>${tur}</h3><table><tr><th>Araç</th><th>TP</th><th>FN</th><th>FP</th><th>Duyarlılık</th><th>Kesinlik</th><th>F1</th></tr>`+
+  Object.keys(A).map(a=>{const o=b.ozet[a][tur]||{};return `<tr><td style="color:${RENK[a]}">${A[a]}</td><td>${say(o.TP)}</td><td style="color:var(--kir)">${say(o.FN)}</td><td style="color:var(--g)">${say(o.FP)}</td><td>%${yuzde(o.duyarlilik)}</td><td>%${yuzde(o.kesinlik)}</td><td><b>%${yuzde(o.F1)}</b></td></tr>`;}).join('')+'</table>';
+ const hata=Object.keys(A).flatMap(a=>['SNP','INDEL'].map(t=>{const o=b.ozet[a][t]||{};return (o.FN||0)+(o.FP||0);})), en=Math.max(1,...hata);
+ const grafik=`<h3>Hata sayısı (kaçırılan + yanlış alarm) · az olan iyi</h3><div class="lejant">${Object.keys(A).map(a=>`<span><i style="background:${RENK[a]}"></i>${A[a]}</span>`).join('')}</div>
+  <div class="grafik">${['SNP','INDEL'].map(t=>`<div class="grup">${Object.keys(A).map(a=>{const o=b.ozet[a][t]||{},h=(o.FN||0)+(o.FP||0);return `<div class="cub" data-h="${88*h/en}" style="background:${RENK[a]}"><em>${h}</em></div>`;}).join('')}</div>`).join('')}</div>
+  <div class="grafikalt"><div>SNP</div><div>INDEL</div></div>`;
+ $('#icerik').innerHTML=`<div class="izgara"><div>${tablo('SNP')}${tablo('INDEL')}</div><div>${grafik}</div></div>`;
+ sonra(100,()=>document.querySelectorAll('.cub').forEach(d=>d.style.height=Math.max(1,+d.dataset.h)+'%'));
+}
+function ayrisan(b){
+ $('#anlat').innerHTML=`<h2>7. Ayrışan konumlar</h2><p>İki aracın en az birinin hata yaptığı konumlar. Bir satıra tıkla: DeepVariant'ın resmi, sinir ağının olasılıkları ve GATK'nın neden elediği görünür.</p>
+ <p><span class="etk TP">TP</span> doğru · <span class="etk FN">FN</span> kaçırdı · <span class="etk FP">FP</span> yanlış alarm · <span class="etk GT">GT</span> buldu ama genotip yanlış</p>`;
+ const g=b.gruplar,top=g.ikisi_dogru+g.sadece_dv+g.sadece_gatk+g.ikisi_yanlis, L=b.ayrisan;
+ $('#anlat').innerHTML+=`<h3>Kim doğru bildi? (GATK filtreli ↔ DeepVariant)</h3>
+ <div style="display:flex;height:22px;border-radius:6px;overflow:hidden">${[['ikisi_dogru','#2d6a55'],['sadece_dv','#4fd1ff'],['sadece_gatk','#ffb547'],['ikisi_yanlis','#ff6b6b']].map(([k,r])=>`<div style="background:${r};width:${Math.max(.6,100*g[k]/top)}%"></div>`).join('')}</div>
+ <p style="font-size:13.5px">İkisi de doğru <b>${say(g.ikisi_dogru)}</b><br>Yalnız DeepVariant <b style="color:var(--d)">${say(g.sadece_dv)}</b> · Yalnız GATK <b style="color:var(--g)">${say(g.sadece_gatk)}</b> · İkisi de yanlış <b style="color:var(--kir)">${say(g.ikisi_yanlis)}</b></p>`;
+ $('#icerik').innerHTML=`<div class="izgara"><div class="liste"><table><tr><th>Konum</th><th>Değişim</th><th>Tür</th><th>GATK</th><th>DV</th></tr>${L.map((x,i)=>`<tr data-i="${i}"><td>${say(x.pozisyon)}</td><td>${x.ref.slice(0,6)}→${x.alt.slice(0,6)}</td><td>${x.tur}</td><td><span class="etk ${x.gatk_filtreli}">${x.gatk_filtreli==='-'?'yok':x.gatk_filtreli}</span></td><td><span class="etk ${x.deepvariant}">${x.deepvariant==='-'?'yok':x.deepvariant}</span></td></tr>`).join('')}</table></div>
+ <div><canvas id="rs"></canvas><div id="rsYazi" style="margin-top:8px;font-size:13.5px"></div><div class="olas" id="olas" style="margin-top:8px"></div></div></div>`;
+ document.querySelectorAll('.liste tr[data-i]').forEach(tr=>tr.onclick=()=>{document.querySelectorAll('.liste tr').forEach(t=>t.classList.remove('sec'));tr.classList.add('sec');const x=L[+tr.dataset.i];
+  if(x.resim) resimCiz(`/resim/${S}/${x.resim}`); $('#rs').style.display=x.resim?'block':'none';
+  const gb=x.gatk_bilgi, neden=filtreAcikla(x.gatk_filtre);
+  $('#rsYazi').innerHTML=`${konumYazi(x)}<br>GATK filtresiz <span class="etk ${x.gatk_ham}">${x.gatk_ham}</span> · GATK filtreli <span class="etk ${x.gatk_filtreli}">${x.gatk_filtreli}</span> · DeepVariant <span class="etk ${x.deepvariant}">${x.deepvariant}</span>
+   ${gb?`<br><span style="color:var(--g)">GATK:</span> QUAL ${gb.qual} · QD ${gb.qd||'—'} · FS ${gb.fs||'—'} · MQ ${gb.mq||'—'} · genotip ${gb.gt}`:'<br><span style="color:var(--g)">GATK:</span> bu konumda çağrı yapmadı'}
+   ${neden?`<br><span style="color:var(--kir)">GATK filtresi eledi:</span> ${neden}`:''}
+   ${x.dv_filtre==='RefCall'?'<br><span style="color:var(--kir)">DeepVariant:</span> RefCall (varyant yok dedi)':''}
+   ${x.resim?'':'<br><i style="color:var(--sol)">Bu konum için resim yok (DeepVariant aday görmedi).</i>'}<br><b style="font-size:12.5px;color:var(--d)">DeepVariant sinir ağı olasılıkları:</b>`;
+  olasilikCiz(x.dv_olasilik,$('#olas'));});
+ const ilk=document.querySelector('.liste tr[data-i]'); if(ilk) ilk.click();
+}
+function sonuc(){
+ $('#anlat').innerHTML=`<h2>8. Sonuç</h2><p>Poplin ve ark. (2018, <i>Nature Biotechnology</i>), DeepVariant'ın GATK dahil klasik yöntemlerden daha doğru varyant çağırdığını ileri sürer.</p>
+ <p>Aynı kişide iki kurguda sınadık: makale dönemine benzer (GRCh37) ve güncel referans (T2T-CHM13).</p>
+ <div class="ipucu">Tam tekrar değildir: makale tüm genomu ve eski sürümleri kullandı; biz chr20'de bir bölge ve güncel sürümleri kullandık. İki senaryonun doğru cevap listeleri de farklı sürümler (v3.3.2 ve v5.0q), bu yüzden senaryolar arası F1 doğrudan kıyaslanmamalı.</div>`;
+ const satir=(s,tur)=>{const b=V.senaryolar[s],ad=s==='makale'?'GRCh37':'T2T-CHM13';if(!b)return `<tr><td>${ad}</td><td>${tur}</td><td colspan="5" style="color:var(--sol)">çalıştırılmadı</td></tr>`;
+  const g=b.ozet.gatk_filtreli[tur]||{},h=b.ozet.gatk_ham[tur]||{},d=b.ozet.deepvariant[tur]||{};const kaz=d.F1>Math.max(g.F1||0,h.F1||0);
+  const hg=(g.FN||0)+(g.FP||0),hd=(d.FN||0)+(d.FP||0);
+  return `<tr><td>${ad}</td><td>${tur}</td><td>%${yuzde(h.F1)}</td><td>%${yuzde(g.F1)}</td><td><b>%${yuzde(d.F1)}</b></td><td>${hg} → <b>${hd}</b></td><td><span class="etk ${kaz?'TP':'FN'}">${kaz?'DeepVariant önde':'GATK önde / eşit'}</span></td></tr>`;};
+ const ss=Object.keys(V.senaryolar);let kaz=0,top=0;ss.forEach(s=>['SNP','INDEL'].forEach(t=>{const b=V.senaryolar[s];top++;if(b.ozet.deepvariant[t].F1>Math.max(b.ozet.gatk_filtreli[t].F1,b.ozet.gatk_ham[t].F1))kaz++;}));
+ $('#icerik').innerHTML=`<table><tr><th>Referans</th><th>Tür</th><th>GATK filtresiz F1</th><th>GATK filtreli F1</th><th>DeepVariant F1</th><th>Hata: GATK filtreli → DV</th><th>Sonuç</th></tr>${['makale','guncel'].flatMap(s=>['SNP','INDEL'].map(t=>satir(s,t))).join('')}</table>
+ <h3>Kısaca</h3><ul style="color:#c9d3e6;margin-top:4px"><li>DeepVariant ${top} karşılaştırmanın <b>${kaz}</b> tanesinde en yüksek F1'i aldı.</li>
+ <li>GATK'nın sert filtresi bazı <b>gerçek</b> SNP'leri de eledi (çoğunlukla MQ: hizalama kalitesi ve SOR: iplik yanlılığı filtreleri). Bu yüzden SNP'de filtresiz GATK filtreliden daha iyi.</li>
+ <li>Güncel kurguda (T2T + v5.0q) iki aracın da hatası arttı, özellikle INDEL'de. Bunun sebebi yalnız referans değil: v5.0q listesi daha zor bölgeleri de kapsıyor.</li></ul>
+ <div style="margin-top:14px;display:flex;gap:10px;align-items:center"><button class="akt" id="rbtn">📄 Rapor oluştur</button><span id="rdurum" style="color:var(--sol)"></span></div>`;
+ $('#rbtn').onclick=async()=>{const r=await (await fetch('/rapor')).json();$('#rdurum').textContent='Yazıldı: '+r.yol;};
+}
+// ------------------------------------------------------------ kontrol
+$('#ileri').onclick=()=>ileri();
+$('#geri').onclick=()=>geri();
+function oynatDur(){clearInterval(oynatId);oynuyor=false;$('#oynat').textContent='▶ Baştan oynat';}
+$('#oynat').onclick=()=>{if(oynuyor){oynatDur();return;}oynuyor=true;$('#oynat').textContent='⏸ Durdur';git(0);
+ oynatId=setInterval(()=>{if(adim>=5||!ileri())oynatDur();},9000);};
+(async()=>{V=await (await fetch('/veri')).json(); const ss=Object.keys(V.senaryolar);
+ if(!ss.length){$('#icerik').innerHTML='<p>Henüz sonuç yok. GitHub\'da Actions → "GATK - DeepVariant kıyası" → Run workflow ile çalıştır, sonra repoyu yeniden indir.</p>';return;}
+ S=ss.includes('makale')?'makale':ss[0];
+ $('#sekmeler').innerHTML=['makale','guncel'].map(s=>`<button data-s="${s}" ${V.senaryolar[s]?'':'disabled'}>${s==='makale'?'Makaleye benzer · GRCh37':'Güncel · T2T-CHM13'}</button>`).join('');
+ const sek=()=>document.querySelectorAll('#sekmeler button').forEach(x=>x.classList.toggle('akt',x.dataset.s===S));
+ document.querySelectorAll('#sekmeler button').forEach(x=>x.onclick=()=>{S=x.dataset.s;sek();ciz();}); sek(); ciz();})();
+</script></body></html>

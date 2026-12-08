@@ -1,0 +1,6 @@
+__pycache__/
+*.png
+!sonuc/**/*.png
+simulasyon/rapor/
+veri/
+.DS_Store
