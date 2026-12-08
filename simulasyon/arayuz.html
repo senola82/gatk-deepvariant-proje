@@ -73,7 +73,7 @@ const ADIM=[
  {ad:"GitHub'da çalışma",kisa:"6 betik, Linux makine"},
  {ad:"Hizalama",kisa:"okumalar genoma yerleşir"},
  {ad:"GATK",kisa:"istatistikle varyant"},
- {ad:"DeepVariant",kisa:"4 alt adım: resim + sinir ağı",alt:["a) Aday bulma","b) Resim yapma","c) Sinir ağı","d) VCF yazma"]},
+ {ad:"DeepVariant",kisa:"5 alt adım: resim + sinir ağı",alt:["a) Aday bulma","b) Okuma → piksel","c) Resim","d) Sinir ağı","e) VCF yazma"]},
  {ad:"Karşılaştırma",kisa:"hap.py ile puanlama"},
  {ad:"Ayrışan konumlar",kisa:"biri bildi, öbürü bilemedi"},
  {ad:"Sonuç",kisa:"makale iddiası tuttu mu?"}];
@@ -98,9 +98,9 @@ function kutular(ids,ms){ids.forEach((id,i)=>sonra(i*ms,()=>{const e=$('#'+id);i
 function gco(g,c,o,kim){return `<div class="gco"><b>Girdi</b><span>${g}</span><b>İşlem</b><span>${c}</span><b>Çıktı</b><span>${o}</span></div>${kim?`<span class="kim">${kim}</span>`:''}`;}
 // DeepVariant resmi: 7 gri katman yan yana (her biri 221×100). Renk eklemiyoruz, DeepVariant'ın ürettiği gibi gri gösteriyoruz.
 const KANAL=['okunan baz (A/C/G/T)','baz kalitesi','hizalama kalitesi','iplik yönü (+/−)','okuma varyantı destekliyor mu','referanstan farklı mı','parça boyu'];
-function resimCiz(url,secili){
+function resimCiz(url,secili,olcekV){
  const im=new Image(); im.onload=()=>{
-  const cv=$('#rs'); if(!cv)return; const c=cv.getContext('2d'), kw=221, kh=100, ust=20, sut=4, P=6, olcek=1.45;
+  const cv=$('#rs'); if(!cv)return; const c=cv.getContext('2d'), kw=221, kh=100, ust=20, sut=4, P=6, olcek=olcekV||1.45;
   cv.width=Math.round(sut*(kw*olcek+P)); cv.height=Math.round(2*(kh*olcek+22+P));
   const tmp=document.createElement('canvas'); tmp.width=im.width; tmp.height=im.height; const t=tmp.getContext('2d'); t.drawImage(im,0,0);
   c.fillStyle='#050b17'; c.fillRect(0,0,cv.width,cv.height);
@@ -197,10 +197,10 @@ function gatk(b){
 }
 // ------------------------------------------------------------ DeepVariant: 4 alt adım
 function dvAkis(aktif){
- const k=[['make_examples','aday bul'],['make_examples','resim yap'],['call_variants','sinir ağı'],['postprocess','VCF yaz']];
- return `<div class="akis" style="color:var(--d)">${k.map((x,i)=>`<div class="kutu ${i<=aktif?'yan':''}" style="${i===aktif?'':'box-shadow:none'}"><b>${String.fromCharCode(97+i)}) ${x[1]}</b><small>${x[0]}</small></div>${i<3?'<span class="ok">→</span>':''}`).join('')}</div>`;
+ const k=[['make_examples','aday bul'],['make_examples','okuma → piksel'],['make_examples','resim'],['call_variants','sinir ağı'],['postprocess','VCF yaz']];
+ return `<div class="akis" style="color:var(--d)">${k.map((x,i)=>`<div class="kutu ${i<=aktif?'yan':''}" style="${i===aktif?'':'box-shadow:none'}"><b>${String.fromCharCode(97+i)}) ${x[1]}</b><small>${x[0]}</small></div>${i<4?'<span class="ok">→</span>':''}`).join('')}</div>`;
 }
-function deepvariant(b){ [dvAday,dvResim,dvAg,dvVcf][alt](b, b.dv||{sureler:[]}); }
+function deepvariant(b){ [dvAday,dvPiksel,dvResim,dvAg,dvVcf][alt](b, b.dv||{sureler:[]}); }
 function dvAday(b,d){
  $('#anlat').innerHTML=`<h2>5a. Aday bulma</h2><p>DeepVariant önce genomu tarar ve okumaların referanstan farklı olduğu yerleri <b>aday varyant</b> olarak işaretler.</p>
  <p>Burada karar verilmez; sadece "burada bir şey olabilir" denir. Aday sayısı gerçek varyant sayısından fazladır, çünkü sekanslama hataları da aday olur.</p>
@@ -220,27 +220,80 @@ function adayTarama(){
   c.fillStyle='#8d9cbb';c.font=(12*r)+'px sans-serif';c.fillText('okumalar (turuncu: referanstan farklı harf) · mavi ok: aday',8,H-6*r);
   x+=1;if(x>N+15)x=0;},70);zamanlayici.push(id);
 }
+// ---- piksel okuma yardımcıları: PNG'den 7 katmanı sayı olarak al
+function katmanlar(url,cb){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const t=c.getContext('2d');t.drawImage(im,0,0);
+ const d=t.getImageData(0,20,im.width,100).data, K=[];for(let k=0;k<7;k++){const m=[];for(let y=0;y<100;y++){const sat=[];for(let x=0;x<221;x++)sat.push(d[(y*im.width+k*221+x)*4]);m.push(sat);}K.push(m);}cb(K);};im.src=url;}
+const HARF={250:'A',180:'G',100:'T',30:'C'};
+// Makaledeki kural (Poplin ve ark. 2018, ek pseudocode): R=baz, G=kalite, B=iplik, alfa=destek×farklılık
+function rgbPiksel(K,y,x){const ref=y<5, R=K[0][y][x], G=Math.min(K[1][y][x],K[2][y][x]), B=K[3][y][x];
+ const destek=K[4][y][x]===255, farkli=K[5][y][x]===255, alfa=ref?0.4:(destek?1:0.6)*(farkli?1:0.2);
+ return {R,G,B,destek,farkli,alfa,ref,bos:R===0,son:[R,G,B].map(v=>Math.floor(v*alfa))};}
+function rgbCiz(K,cv,olcek){cv.width=221*olcek;cv.height=100*olcek;const c=cv.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,cv.width,cv.height);
+ for(let y=0;y<100;y++)for(let x=0;x<221;x++){const p=rgbPiksel(K,y,x);if(p.bos)continue;c.fillStyle=`rgb(${p.son})`;c.fillRect(x*olcek,y*olcek,olcek,olcek);}
+ c.strokeStyle='rgba(255,255,255,.5)';c.setLineDash([4,4]);c.strokeRect(110*olcek-1,0,olcek+2,cv.height);c.setLineDash([]);}
+const KURAL=`<table style="font-size:13px;margin:8px 0"><tr><th>Renk</th><th>Neyi kodlar</th><th>Değer</th></tr>
+ <tr><td style="color:#ff6b6b">R kırmızı</td><td>okunan baz</td><td>A=250 G=180 T=100 C=30</td></tr>
+ <tr><td style="color:#3ddc97">G yeşil</td><td>kalite (baz kalitesi ve hizalama kalitesinden küçüğü)</td><td>0–254</td></tr>
+ <tr><td style="color:#4fd1ff">B mavi</td><td>iplik yönü</td><td>+ yön 70, − yön 240</td></tr>
+ <tr><td>saydamlık α</td><td>varyantı destekliyor mu × referanstan farklı mı</td><td>(1 / 0,6) × (1 / 0,2)</td></tr></table>`;
+const het=x=>/^0[|/]1$/.test(x.dogru_gt||'')?1:0;  // tek kopyalı (0/1) adaylarda iki tür okuma da görünür
+function dvPiksel(b,d){
+ $('#anlat').innerHTML=`<h2>5b. Okuma → piksel</h2><p>Resmin her <b>satırı bir okuma</b>, her <b>sütunu bir baz</b>. Makalede her baz tek bir renkli piksele şu kuralla çevrilir:</p>${KURAL}
+ <p>Piksel = (R, G, B) × α. Sonuç: <b>referansla aynı bazlar soluk</b> (×0,2), <b>varyantı taşıyan bazlar parlak</b> kalır. İlk 5 satır referans dizisidir.</p>
+ <div class="ipucu">Sağdaki değerler bu çalışmada üretilen gerçek resimden okundu; yani bir okumanın gerçekten nasıl piksele dönüştüğünü görüyorsun.</div>`;
+ const L=ornekler(b).filter(x=>x.tur==='SNP').sort((a,c)=>het(c)-het(a)); if(!L.length){$('#icerik').innerHTML='Resim yok.';return;}
+ const x=L[0];
+ $('#icerik').innerHTML=dvAkis(1)+`<div style="font-size:13.5px;margin-bottom:6px">${konumYazi(x)}</div><div id="pt"></div>
+  <h3>Tüm satır: referans, varyantı taşıyan okuma, referansla aynı okuma</h3><canvas id="ps" style="background:#000"></canvas>`;
+ katmanlar(`/resim/${S}/${x.resim}`,K=>{
+  let o1=-1,o2=-1;for(let y=5;y<100;y++){if(K[0][y][110]===0)continue;if(o1<0&&K[5][y][110]===255&&K[4][y][110]===255)o1=y;if(o2<0&&K[5][y][110]!==255&&K[4][y][110]!==255)o2=y;}
+  if(o1<0)o1=5; const X=[];for(let c=104;c<=116;c++)X.push(c);
+  const sat=(ad,f)=>`<tr><td style="text-align:left;color:var(--sol);white-space:nowrap">${ad}</td>${X.map((c,i)=>`<td class="pk" data-i="${i}" style="opacity:0;transition:.3s;${c===110?'background:#13254a':''}">${f(rgbPiksel(K,o1,c),c)}</td>`).join('')}</tr>`;
+  $('#pt').innerHTML=`<table style="font-size:12.5px"><tr><th style="text-align:left">sütun (0 = aday)</th>${X.map(c=>`<th>${c-110}</th>`).join('')}</tr>
+   ${sat('referans harfi',(p,c)=>HARF[K[0][0][c]]||'·')}
+   ${sat('okunan harf',(p,c)=>`<b>${HARF[p.R]||'·'}</b>`)}
+   ${sat('R (baz)',p=>`<span style="color:#ff6b6b">${p.R}</span>`)}
+   ${sat('G (kalite)',p=>`<span style="color:#3ddc97">${p.G}</span>`)}
+   ${sat('B (iplik)',p=>`<span style="color:#4fd1ff">${p.B}</span>`)}
+   ${sat('destekliyor mu',p=>p.destek?'evet':'hayır')}
+   ${sat('ref.ten farklı',p=>p.farkli?'<b style="color:var(--g)">evet</b>':'hayır')}
+   ${sat('α',p=>String(+(p.alfa.toFixed(2))).replace('.',','))}
+   ${sat('piksel',p=>`<div title="${p.son}" style="width:26px;height:22px;margin:auto;border-radius:3px;border:1px solid #333;background:rgb(${p.son})"></div>`)}</table>`;
+  document.querySelectorAll('.pk').forEach(e=>sonra(250+300*(+e.dataset.i),()=>e.style.opacity=1));
+  const cv=$('#ps'),olc=4,satirlar=[[0,'referans (α 0,4)'],[o1,'varyantı taşıyan okuma'],[o2,'referansla aynı okuma']].filter(t=>t[0]>=0);
+  cv.width=221*olc;cv.height=satirlar.length*34;const c=cv.getContext('2d');
+  satirlar.forEach(([y,ad],i)=>{for(let k=0;k<221;k++){const p=rgbPiksel(K,y,k);if(p.bos)continue;c.fillStyle=`rgb(${p.son})`;c.fillRect(k*olc,i*34+14,olc,16);}c.fillStyle='#8d9cbb';c.font='11px sans-serif';c.fillText(ad,4,i*34+11);});
+  c.strokeStyle='rgba(255,255,255,.6)';c.strokeRect(110*olc,0,olc,cv.height);
+ });
+}
 function dvResim(b,d){
- $('#anlat').innerHTML=`<h2>5b. Resim yapma</h2><p>Her aday için çevresindeki okumalar <b>100 × 221 piksellik, 7 katmanlı</b> bir resme çevrilir. Her satır bir okuma, her sütun bir baz; ortadaki sütun aday konumdur.</p>
- <p>Bu bir fotoğraf değil, <b>sayı tablosu</b>: her piksel 0–255 arası bir sayı. Renkli değildir; 7 ayrı <b>gri</b> katmandır ve her katman okumaların başka bir özelliğini kodlar. Katmanlar sırayla vurgulanıyor; hepsi birlikte sinir ağına girer.</p>
+ $('#anlat').innerHTML=`<h2>5c. Resim</h2><p>Bütün okumalar (en fazla 95) üst üste konunca adayın <b>100 × 221</b> piksellik resmi çıkar. Ortadaki kesikli çizgi aday konum.</p>
+ <p><b>Üstte:</b> makaledeki gibi tek bir RGB resim. Bizim gerçek verimizden, önceki adımdaki kuralla çizildi. Parlak satırlar varyantı taşıyan okumalar; soluk satırlar referansla aynı olanlar.</p>
+ <p><b>Altta:</b> bizim kullandığımız DeepVariant 1.9 aynı bilgiyi <b>birleştirmeden</b>, 7 ayrı gri katman olarak verir (hizalama kalitesi ve parça boyu ayrı katman olarak eklenmiş). Sinir ağına bu 100×221×7 sayı tablosu girer.</p>
  ${gco('aday listesi + okumalar','make_examples: her adayın çevresini resme çevir','örnek dosyaları (TFRecord)','GitHub · Docker: DeepVariant 1.9.0')}
  <div class="ipucu" id="kanalYazi"></div>`;
- const L=ornekler(b);
- $('#icerik').innerHTML=dvAkis(1)+`<canvas id="rs"></canvas><div id="rsYazi" style="color:var(--sol);font-size:13px;margin-top:6px"></div>`;
+ const L=ornekler(b).sort((a,c)=>het(c)-het(a));
+ $('#icerik').innerHTML=dvAkis(2)+`<div style="display:flex;gap:16px;align-items:flex-start"><canvas id="rgb" style="width:auto;flex:none;background:#000"></canvas>
+  <div style="font-size:13px;color:#c9d3e6"><b>Makaledeki gibi RGB resim</b><br><span style="color:var(--sol)">(gerçek verimizden yeniden çizildi)</span><br><br>
+  <span style="color:#ff6b6b">kırmızı</span> = baz · <span style="color:#3ddc97">yeşil</span> = kalite · <span style="color:#4fd1ff">mavi</span> = iplik<br>parlak = varyantı taşıyor<br>soluk = referansla aynı<br><br><div id="rsYazi" style="color:var(--sol)"></div>
+  <div style="margin-top:8px"><button id="sonrakiR">Başka aday ▶</button></div></div></div>
+  <h3>DeepVariant 1.9'un ürettiği 7 gri katman</h3><canvas id="rs"></canvas>`;
  if(!L.length){$('#rsYazi').textContent='Resim yok.';return;}
- const x=L[0]; let k=0; $('#rsYazi').innerHTML=konumYazi(x)+' · bu çalıştırmada üretilen gerçek resim';
- const ACIK=['Okunan harf: A, C, G, T farklı tonlarda.','Sekanslama cihazının o harfe güveni.','Okumanın genoma ne kadar emin yerleştiği.','Okuma DNA\'nın hangi ipliğinden geliyor.','Okuma aday varyantı taşıyor mu (parlak = evet).','Harf referanstan farklı mı.','Okuma çiftinin arasındaki mesafe.'];
- const dön=()=>{resimCiz(`/resim/${S}/${x.resim}`,k);$('#kanalYazi').innerHTML=`<b>${k+1}. ${KANAL[k]}:</b> ${ACIK[k]}`;k=(k+1)%7;};
- dön(); zamanlayici.push(setInterval(dön,1300));
+ const ACIK=['Okunan harf: A, C, G, T farklı gri tonlarda.','Sekanslama cihazının o harfe güveni (açık = yüksek).','Okumanın genoma ne kadar emin yerleştiği.','Okuma DNA\'nın hangi ipliğinden geliyor (70 / 240).','Okuma aday varyantı taşıyor mu (açık = evet).','Harf referanstan farklı mı (açık = evet).','Okuma çiftinin arasındaki mesafe.'];
+ let n=0,k=0,x=L[0];
+ const goster=()=>{x=L[n%L.length];$('#rsYazi').innerHTML=konumYazi(x);katmanlar(`/resim/${S}/${x.resim}`,K=>{const cv=$('#rgb');if(cv)rgbCiz(K,cv,2);});};
+ goster(); $('#sonrakiR').onclick=()=>{n++;goster();};
+ const don=()=>{resimCiz(`/resim/${S}/${x.resim}`,k,0.95);$('#kanalYazi').innerHTML=`<b>Katman ${k+1}. ${KANAL[k]}:</b> ${ACIK[k]}`;k=(k+1)%7;};
+ don(); zamanlayici.push(setInterval(don,1500));
 }
 function dvAg(b,d){
- $('#anlat').innerHTML=`<h2>5c. Sinir ağı</h2><p>Resimler <b>evrişimli sinir ağına</b> verilir (makalede Inception v3 mimarisi). Ağ her resim için üç olasılık hesaplar: <b>0/0</b> (varyant yok), <b>0/1</b> (bir kopyada), <b>1/1</b> (iki kopyada).</p>
+ $('#anlat').innerHTML=`<h2>5d. Sinir ağı</h2><p>Resimler (7 katman birlikte) <b>evrişimli sinir ağına</b> verilir (makalede Inception v3 mimarisi). Ağ her resim için üç olasılık hesaplar: <b>0/0</b> (varyant yok), <b>0/1</b> (bir kopyada), <b>1/1</b> (iki kopyada).</p>
  <p>Bu model Google tarafından GIAB örnekleriyle <b>önceden eğitildi</b>. Biz eğitmedik, sadece çalıştırdık.</p>
  ${gco('100×221×7 resimler','call_variants: hazır modelle tahmin','her resim için 3 olasılık','GitHub · hazır WGS modeli')}
  <div class="ipucu">Sağdaki olasılıklar, DeepVariant'ın VCF'e yazdığı PL değerlerinden hesaplandı (gerçek çıktı).</div>`;
  const L=ornekler(b);
  const kat=[[60,70,'giriş'],[34,60,''],[28,50,''],[22,42,''],[16,34,''],[12,26,''],[8,18,'']];
- $('#icerik').innerHTML=dvAkis(2)+`<div class="izgara" style="grid-template-columns:1.1fr 1fr"><div>
+ $('#icerik').innerHTML=dvAkis(3)+`<div class="izgara" style="grid-template-columns:1.1fr 1fr"><div>
   <div class="cnn">${kat.map((k,i)=>`<div class="katman" id="c${i}" style="width:${k[0]}px;height:${k[1]*2}px"></div>`).join('<span class="ok">›</span>')}<span class="ok">›</span><div class="katman" id="c7" style="width:40px;height:60px;border-color:var(--yes)"></div></div>
   <div style="font-size:12px;color:var(--sol)">resim → evrişim katmanları → 3 sınıf</div>
   <canvas id="kucuk" height="120" style="margin-top:10px"></canvas>
@@ -256,11 +309,11 @@ function dvAg(b,d){
  tur(); zamanlayici.push(setInterval(tur,3800));
 }
 function dvVcf(b,d){
- $('#anlat').innerHTML=`<h2>5d. VCF yazma</h2><p>Olasılıklar <b>genotip kararına</b> çevrilir ve standart VCF dosyasına yazılır. Varyant olmadığına karar verilen adaylar <b>RefCall</b> olarak işaretlenir.</p>
+ $('#anlat').innerHTML=`<h2>5e. VCF yazma</h2><p>Olasılıklar <b>genotip kararına</b> çevrilir ve standart VCF dosyasına yazılır. Varyant olmadığına karar verilen adaylar <b>RefCall</b> olarak işaretlenir.</p>
  <p><b>GT</b> genotip, <b>GQ</b> genotip kalitesi, <b>DP</b> okuma derinliği, <b>AD</b> referans/alternatif okuma sayısı, <b>VAF</b> varyant oranı, <b>PL</b> üç genotipin Phred puanı (küçük = olası).</p>
  ${gco('3 olasılık','postprocess_variants','deepvariant.vcf.gz','GitHub · Docker: DeepVariant 1.9.0')}`;
  const L=ornekler(b);
- $('#icerik').innerHTML=dvAkis(3)+`<div class="sayilar"><div class="sayi"><b id="s1">0</b><span>işlenen kayıt</span></div><div class="sayi"><b id="s2">0</b><span>geçerli (PASS) varyant</span></div><div class="sayi"><b>${sn(d.sureler[2])}</b><span>postprocess süresi</span></div><div class="sayi"><b>${sn(b.sureler.deepvariant)}</b><span>DeepVariant toplam</span></div></div>
+ $('#icerik').innerHTML=dvAkis(4)+`<div class="sayilar"><div class="sayi"><b id="s1">0</b><span>işlenen kayıt</span></div><div class="sayi"><b id="s2">0</b><span>geçerli (PASS) varyant</span></div><div class="sayi"><b>${sn(d.sureler[2])}</b><span>postprocess süresi</span></div><div class="sayi"><b>${sn(b.sureler.deepvariant)}</b><span>DeepVariant toplam</span></div></div>
  <h3>Gerçek VCF satırları</h3><div class="vcf" id="vcf"></div>`;
  sayac($('#s1'),d.islenen); sonra(700,()=>sayac($('#s2'),b.cagri.deepvariant));
  const st=L.filter(x=>x.dv_vcf).slice(0,40).map(x=>x.dv_vcf.split('\t'));

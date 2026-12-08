@@ -64,3 +64,27 @@ fig.suptitle("DeepVariant'ın sinir ağına giren resim: " + ad)
 plt.tight_layout()
 plt.savefig("deepvariant_resim.png", dpi=120)
 plt.show()
+
+# ---- makaledeki gibi tek bir RGB resim (Poplin ve ark. 2018)
+# Makalede bilgiler tek resimde birleştiriliyordu:
+#   R (kırmızı) = baz (A=250, G=180, T=100, C=30)
+#   G (yeşil)   = kalite (baz kalitesi ve hizalama kalitesinden küçüğü)
+#   B (mavi)    = iplik yönü (+ 70, - 240)
+#   saydamlık   = (varyantı destekliyor 1 / değil 0.6) x (referanstan farklı 1 / aynı 0.2)
+# Bizim sürüm (1.9) bunları ayrı katman veriyor; ben makaledeki kuralla birleştiriyorum.
+import numpy as np
+
+k = [resim[20:120, i * 221:(i + 1) * 221] * 255 for i in range(7)]   # imread 0-1 verir, 0-255'e çevir
+destek = k[4] > 200
+farkli = k[5] > 200
+alfa = np.where(destek, 1.0, 0.6) * np.where(farkli, 1.0, 0.2)
+alfa[:5] = 0.4                                    # ilk 5 satır referans
+rgb = np.dstack([k[0], np.minimum(k[1], k[2]), k[3]]) * alfa[:, :, None] / 255
+
+plt.figure(figsize=(7, 3.5))
+plt.imshow(rgb, aspect="auto")
+plt.axvline(110, color="white", linestyle="--", linewidth=0.8)
+plt.title("Makaledeki gibi RGB resim (parlak = varyantı taşıyan baz)")
+plt.axis("off")
+plt.savefig("deepvariant_rgb.png", dpi=120)
+plt.show()
