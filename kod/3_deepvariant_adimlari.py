@@ -2,6 +2,7 @@
 # DeepVariant'ı GitHub'da hazır eğitilmiş modeliyle çalıştırdık (modeli biz eğitmedik).
 # Burada çalışmanın günlüğünden (deepvariant.log) her adımın ne kadar iş yaptığını okuyorum
 # ve sinir ağına giren bir resmi 7 katmanına ayırıp gösteriyorum.
+# Not: bu resim renkli değil; her katman 0-255 arası sayılardan oluşan gri bir tablo.
 
 import os
 import matplotlib.pyplot as plt
@@ -55,7 +56,7 @@ katmanlar = ["okunan baz", "baz kalitesi", "hizalama kalitesi", "iplik yönü",
 fig, eksen = plt.subplots(1, 7, figsize=(16, 3))
 for k in range(7):
     parca = resim[20:120, k * 221:(k + 1) * 221]
-    eksen[k].imshow(parca, cmap="viridis", aspect="auto")
+    eksen[k].imshow(parca, cmap="gray", aspect="auto")
     eksen[k].axvline(110, color="red", linewidth=0.8)     # aday konum
     eksen[k].set_title(katmanlar[k], fontsize=9)
     eksen[k].axis("off")
