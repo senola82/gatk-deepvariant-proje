@@ -4,4 +4,3 @@ __pycache__/
 simulasyon/rapor/
 veri/
 .DS_Store
-!rapor/*.png

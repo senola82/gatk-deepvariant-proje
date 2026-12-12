@@ -13,8 +13,6 @@ Bu projede iki aracı aynı kişinin (HG002, GIAB) okumalarıyla iki kurguda ça
 Okumalar: Illumina NovaSeq ~35x, kromozom 20'nin ~4,3 Mb'lık bölgesi.
 **Model eğitmedim.** DeepVariant'ın Google tarafından önceden eğitilmiş WGS modelini kullandım (chr20 o modelin eğitiminde kullanılmadı).
 
-Proje raporu: [RAPOR.md](RAPOR.md)
-
 ## Klasörler
 
 | Klasör | Ne var | Kim yazdı |
