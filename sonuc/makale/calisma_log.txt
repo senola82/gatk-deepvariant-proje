@@ -1,5 +1,5 @@
 Senaryo: makale
-===== 1_indir (14:29:26)
+===== 1_indir (14:22:53)
 1a) Referans: referansın yalnızca 20 kromozomu
 
 gzip: stdin: decompression OK, trailing garbage ignored
@@ -7,20 +7,20 @@ gzip: stdin: decompression OK, trailing garbage ignored
 [M::bam2fq_mainloop] discarded 8098 singletons
 [M::bam2fq_mainloop] processed 1161894 reads
 1c) Doğru cevap listesi (GIAB)
-===== 2_hizala (14:30:00)
-[bam_sort_core] merging from 0 files and 2 in-memory blocks...
+===== 2_hizala (14:23:17)
+[bam_sort_core] merging from 0 files and 4 in-memory blocks...
 Çalışılan bölge (referans koordinatı): 20:10331457-14625987
-===== 3_gatk (14:32:18)
+===== 3_gatk (14:24:45)
 Tool returned:
 0
 Tool returned:
 0
-===== 4_deepvariant (14:35:48)
-===== 5_karsilastir (14:43:24)
+===== 4_deepvariant (14:27:01)
+===== 5_karsilastir (14:30:26)
 gatk_ham tamam
 gatk_filtreli tamam
 deepvariant tamam
-===== 6_resimler (14:44:27)
+===== 6_resimler (14:31:06)
 5827 konum, 57 hatalı, 117 seçildi
 resim sayısı: 116
 Bitti.

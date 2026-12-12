@@ -4,13 +4,13 @@
 483 + 0 supplementary
 0 + 0 duplicates
 0 + 0 primary duplicates
-1152597 + 0 mapped (99.85% : N/A)
-1152114 + 0 primary mapped (99.85% : N/A)
+1152598 + 0 mapped (99.85% : N/A)
+1152115 + 0 primary mapped (99.85% : N/A)
 1153796 + 0 paired in sequencing
 576898 + 0 read1
 576898 + 0 read2
 1149992 + 0 properly paired (99.67% : N/A)
-1150432 + 0 with itself and mate mapped
-1682 + 0 singletons (0.15% : N/A)
+1150434 + 0 with itself and mate mapped
+1681 + 0 singletons (0.15% : N/A)
 0 + 0 with mate mapped to a different chr
 0 + 0 with mate mapped to a different chr (mapQ>=5)
