@@ -1,24 +1,24 @@
 Senaryo: guncel
-===== 1_indir (14:24:33)
+===== 1_indir (14:23:17)
 1a) Referans: referansın yalnızca chr20 kromozomu
 1b) Kişinin okumaları: HG002, Illumina NovaSeq, ~35x, bölge chr20:10000000-15000000
 [M::bam2fq_mainloop] discarded 8098 singletons
 [M::bam2fq_mainloop] processed 1161894 reads
 1c) Doğru cevap listesi (GIAB)
-===== 2_hizala (14:25:11)
-[bam_sort_core] merging from 0 files and 2 in-memory blocks...
+===== 2_hizala (14:23:51)
+[bam_sort_core] merging from 0 files and 4 in-memory blocks...
 Çalışılan bölge (referans koordinatı): chr20:10393435-14695188
-===== 3_gatk (14:27:16)
+===== 3_gatk (14:25:17)
 Tool returned:
 0
 Tool returned:
 0
-===== 4_deepvariant (14:30:17)
-===== 5_karsilastir (14:38:17)
+===== 4_deepvariant (14:27:10)
+===== 5_karsilastir (14:30:31)
 gatk_ham tamam
 gatk_filtreli tamam
 deepvariant tamam
-===== 6_resimler (14:39:14)
+===== 6_resimler (14:31:13)
 6247 konum, 269 hatalı, 329 seçildi
 resim sayısı: 389
 Bitti.
