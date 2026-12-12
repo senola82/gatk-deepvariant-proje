@@ -10,8 +10,10 @@ Bu projede iki aracı aynı kişinin (HG002, GIAB) okumalarıyla iki kurguda ça
 | `makale` | GRCh37 (hs37d5), makale dönemine benzer | GIAB v3.3.2 |
 | `guncel` | T2T-CHM13 v2.0 | GIAB v5.0q |
 
-Okumalar: Illumina NovaSeq ~35x, kromozom 20'nin ~5 Mb'lık bölgesi.
+Okumalar: Illumina NovaSeq ~35x, kromozom 20'nin ~4,3 Mb'lık bölgesi.
 **Model eğitmedim.** DeepVariant'ın Google tarafından önceden eğitilmiş WGS modelini kullandım (chr20 o modelin eğitiminde kullanılmadı).
+
+Proje raporu: [RAPOR.md](RAPOR.md)
 
 ## Klasörler
 
@@ -32,7 +34,7 @@ Okumalar: Illumina NovaSeq ~35x, kromozom 20'nin ~5 Mb'lık bölgesi.
 
 Simülasyon: `simulasyon/gvk.py` aç, F5, konsola `calistir()` yaz. Tarayıcıda http://127.0.0.1:8772 açılır.
 
-Sonuçları yeniden üretmek için: GitHub → Actions → "GATK - DeepVariant kıyası" → Run workflow (~25 dk).
+Sonuçları yeniden üretmek için: GitHub → Actions → "GATK - DeepVariant kıyası" → Run workflow (~11 dk).
 
 ## İlk bulgular (F1 %)
 
@@ -48,4 +50,4 @@ Sonuçları yeniden üretmek için: GitHub → Actions → "GATK - DeepVariant k
 ## Yapılacaklar
 - [ ] Ayrışan konumları tek tek incelemek (okumalara bakmak)
 - [ ] Üçüncü senaryo: GRCh37 + GIAB v4.2.1 (aynı referans, yeni liste)
-- [ ] Rapor ve sunum
+- [ ] Sunum
