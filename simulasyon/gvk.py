@@ -182,7 +182,7 @@ def konumlar(senaryo):
 
 def senaryo_bilgisi(senaryo):
     k = konumlar(senaryo)
-    dogru = lambda d: d == "TP"
+    dogru = lambda d: d in ("TP", "-")   # "-": varyant olmayan yerde "yok" dedi, bu da doğru
     gruplar = {"ikisi_dogru": 0, "sadece_dv": 0, "sadece_gatk": 0, "ikisi_yanlis": 0}
     ayrisan = []
     for x in k:
