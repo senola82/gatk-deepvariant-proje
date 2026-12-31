@@ -1,5 +1,5 @@
 # DeepVariant'in adimlari
-# hazir egitilmis modeli GitHub'da calistirdik, burada log dosyasindan sayilari okuyorum
+# hazir egitilmis modeli bilgisayarimda (WSL + Docker) calistirdim, burada log dosyasindan sayilari okuyorum
 
 import numpy as np
 import matplotlib.pyplot as plt

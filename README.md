@@ -18,9 +18,9 @@ Okumalar: Illumina NovaSeq ~35x, kromozom 20'nin ~4,3 Mb'lık bölgesi.
 | Klasör | Ne var | Kim yazdı |
 |---|---|---|
 | `kod/` | Sonuçları okuyup tablo ve grafik yapan kısa Python kodları | Ben |
-| `hat/` + `.github/workflows/` | İndirme, hizalama, GATK, DeepVariant, hap.py adımları (GitHub'ın Linux makinesinde çalışır) | Yapay zekâ desteğiyle |
+| `hat/` | İndirme, hizalama, GATK, DeepVariant, hap.py adımları (Linux + Docker) | Yapay zekâ desteğiyle |
 | `simulasyon/` | Sonuçları aşama aşama gösteren tarayıcı arayüzü | Yapay zekâ desteğiyle |
-| `sonuc/` | GitHub Actions'ın ürettiği gerçek sonuçlar | Otomatik |
+| `sonuc/` | Kendi bilgisayarımda (Windows + WSL + Docker) üretilen gerçek sonuçlar | Otomatik |
 
 ## Çalıştırma (Spyder)
 
@@ -30,9 +30,19 @@ Okumalar: Illumina NovaSeq ~35x, kromozom 20'nin ~4,3 Mb'lık bölgesi.
 2. `2_konumlar.py`: iki aracın farklı karar verdiği konumlar
 3. `3_deepvariant_adimlari.py`: DeepVariant'ın 3 adımı ve sinir ağına giren resmin 7 katmanı
 
-Simülasyon: `simulasyon/gvk.py` aç, F5, konsola `calistir()` yaz. Tarayıcıda http://127.0.0.1:8772 açılır.
+Simülasyon: `simulasyon/gvk.py` aç, F5, konsola `calistir()` yaz (ya da terminalde `python3 simulasyon/gvk.py`). Tarayıcıda http://127.0.0.1:8772 açılır.
 
-Sonuçları yeniden üretmek için: GitHub → Actions → "GATK - DeepVariant kıyası" → Run workflow (~11 dk).
+## Sonuçları yeniden üretmek
+
+GATK ve DeepVariant Windows'u desteklemediği için analizi Windows bilgisayarımda **WSL (Ubuntu) + Docker** ile çalıştırdım. Ubuntu'da:
+
+```
+sudo apt install -y docker.io bwa samtools bcftools tabix python3 curl
+sudo SENARYO=makale bash hat/calistir.sh
+sudo SENARYO=guncel bash hat/calistir.sh
+```
+
+İndirmeler internet hızına göre birkaç saat sürebilir; hesap kısmı birkaç dakika. Aynı adımlar `.github/workflows/kiyas.yml` ile GitHub Actions'ta da çalıştırılabilir.
 
 ## İlk bulgular (F1 %)
 

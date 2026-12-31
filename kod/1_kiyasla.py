@@ -1,5 +1,5 @@
 # GATK ve DeepVariant sonuclarini karsilastirma
-# sonuclar GitHub'da calistirilip sonuc klasorune kaydedildi, burada sadece okuyorum
+# sonuclar bilgisayarimda (WSL + Docker) calistirilip sonuc klasorune kaydedildi, burada sadece okuyorum
 
 import pandas as pd
 import matplotlib.pyplot as plt

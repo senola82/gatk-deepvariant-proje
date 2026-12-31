@@ -3,7 +3,7 @@
 GATK ile DeepVariant karşılaştırması - simülasyon arayüzü
 (Bu arayüz yapay zekâ desteğiyle hazırlandı; kendi yazdığım kısa kodlar kod/ klasöründe.)
 
-Ağır hesap (hizalama, GATK, DeepVariant, hap.py) GitHub'ın Linux makinesinde yapılır,
+Ağır hesap (hizalama, GATK, DeepVariant, hap.py) bilgisayarımda WSL + Docker ile yapılır,
 sonuçlar sonuc/makale/ ve sonuc/guncel/ klasörlerine yazılır. Bu dosya o sonuçları okur,
 tarayıcıda aşama aşama gösterir ve rapor üretir.
 
@@ -305,7 +305,7 @@ def calistir(tarayici=True):
     else:
         builtins._gvk_sunucu.RequestHandlerClass = Isleyici
     v = tum_veri()["senaryolar"]
-    print("Bulunan senaryolar:", ", ".join(v) if v else "yok (önce GitHub'da iş akışını çalıştır)")
+    print("Bulunan senaryolar:", ", ".join(v) if v else "yok (önce hat/calistir.sh ile analizi çalıştır)")
     print("Uygulama açık: http://127.0.0.1:%d" % PORT)
     if tarayici:
         webbrowser.open("http://127.0.0.1:%d" % PORT)
